@@ -589,15 +589,10 @@
       </div>
       </div>
 
-      <!-- Camp 12 recap: thumbnail first, the YouTube player loads on click -->
+      <!-- Camp 12 recap: YouTube player sits in the page, one tap plays it -->
       <figure class="ps-video" id="camp">
         <div class="ps-video-frame">
-          <button class="ps-video-play" type="button" data-yt="5dsVKbbGlvg" aria-label="Play the Main One Camp 12 recap video">
-            <img src="https://i.ytimg.com/vi/5dsVKbbGlvg/hqdefault.jpg" alt="" loading="lazy" />
-            <span class="ps-video-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" /></svg>
-            </span>
-          </button>
+          <iframe src="https://www.youtube-nocookie.com/embed/5dsVKbbGlvg?playsinline=1&amp;rel=0" title="Main One Camp 12 recap" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <figcaption class="features-grid ps-camp">
           <article class="feature-card">
@@ -1593,20 +1588,6 @@
       });
       show(/android/i.test(navigator.userAgent) ? 'android' : 'ios');
     })();
-  </script>
-  <script>
-    /* CAMP 12 RECAP: the YouTube player only loads once someone presses play. */
-    document.querySelectorAll('.ps-video-play').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const frame = document.createElement('iframe');
-        frame.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.yt + '?autoplay=1&playsinline=1&rel=0';
-        frame.title = 'Main One Camp 12 recap';
-        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        frame.allowFullscreen = true;
-        btn.replaceWith(frame);
-        frame.focus();
-      });
-    });
   </script>
   <script>
     /* ═══════════════════════════════════════════
