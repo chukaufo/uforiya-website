@@ -2886,3 +2886,60 @@ a { color: inherit; }
     font-size: 13px;
   }
 }
+
+/* ── Hero proof: bigger on desktop, accent border everywhere ──
+   Main One is the strongest proof point, so it reads as a feature,
+   not fine print. Phones keep the compact size from the block above. */
+.hero-proof {
+  border-color: rgba(155, 127, 247, 0.3);
+}
+
+.hero-proof:hover {
+  border-color: rgba(155, 127, 247, 0.65);
+}
+
+@media (min-width: 681px) {
+  .hero-proof {
+    gap: 16px;
+    margin-top: 36px;
+    padding: 12px 12px 12px 14px;
+    border-radius: 18px;
+  }
+
+  .hero-proof-logo {
+    width: 56px;
+    height: 56px;
+    padding: 9px;
+    border-radius: 12px;
+  }
+
+  .hero-proof-text {
+    gap: 4px;
+  }
+
+  .hero-proof-title {
+    font-size: 18px;
+  }
+
+  .hero-proof-sub {
+    font-size: 14px;
+  }
+
+  .hero-proof-thumb {
+    width: 112px;
+    height: 63px;
+    margin-left: 10px;
+    border-radius: 10px;
+  }
+
+  .hero-proof-play {
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+  }
+
+  .hero-proof-play svg {
+    width: 13px;
+    height: 13px;
+  }
+}
