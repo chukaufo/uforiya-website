@@ -22,6 +22,15 @@ const blackhole = {
 let bhAnchor = null;
 
 const STAR_COUNT = 340;
+
+/* Phones get a thinner, smaller, dimmer field. A phone screen is about a
+   quarter of a laptop's area, so 340 stars crowd the copy there.
+   Desktop values are unchanged. 680px matches the breakpoint in style.css. */
+const STAR_COUNT_NARROW = 120;
+const BRIGHT_CHANCE = 0.18;
+const BRIGHT_CHANCE_NARROW = 0.07;
+const NARROW_SIZE_MUL = 0.7;
+const NARROW_OPACITY_MUL = 0.8;
 const INTERACTION_RADIUS = 180;   // cursor field of influence
 const LINK_RADIUS = 110;          // max distance for a constellation line
 const SCATTER_RADIUS = 110;       // click scatter radius
@@ -116,9 +125,14 @@ function createStars() {
   // Read once per rebuild rather than per star — createStars runs on every
   // resize, so a rotation re-rolls the field at the new width anyway.
   const chance = noteChance();
+  const narrow = canvas.width <= 680;
+  const count = narrow ? STAR_COUNT_NARROW : STAR_COUNT;
+  const brightChance = narrow ? BRIGHT_CHANCE_NARROW : BRIGHT_CHANCE;
+  const sizeMul = narrow ? NARROW_SIZE_MUL : 1;
+  const opacityMul = narrow ? NARROW_OPACITY_MUL : 1;
 
-  for (let i = 0; i < STAR_COUNT; i++) {
-    const isBright = Math.random() < 0.18;
+  for (let i = 0; i < count; i++) {
+    const isBright = Math.random() < brightChance;
     const isNote = Math.random() < chance;
     const depth = Math.random() * 0.85 + 0.15;
 
@@ -139,10 +153,10 @@ function createStars() {
       parallaxFactor: depthParallaxMul,
       radius: (isBright
         ? Math.random() * 2.2 + 1.2
-        : Math.random() * 1.4 + 0.4) * depthRadiusMul,
-      opacity: isBright
+        : Math.random() * 1.4 + 0.4) * depthRadiusMul * sizeMul,
+      opacity: (isBright
         ? Math.random() * 0.4 + 0.6
-        : Math.random() * 0.5 + 0.25,
+        : Math.random() * 0.5 + 0.25) * opacityMul,
       speed: Math.random() * 0.04 + 0.008,
       phase: Math.random() * Math.PI * 2,
       color: isNote ? "242,242,247" : getStarColor(),
