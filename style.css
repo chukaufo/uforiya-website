@@ -2761,3 +2761,51 @@ a { color: inherit; }
 /* Section links land on the content, not the top padding.
    html already keeps nav-h + 24px clear above every jump target. */
 .section[id] { scroll-margin-top: calc(-1 * var(--section-y)); }
+
+/* ── Hero proof: Main One row under the hero buttons ──
+   New classes only. Links down to the Main One camp section. */
+.hero-proof {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px auto 0;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(242, 242, 247, 0.72);
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.hero-proof:hover {
+  border-color: rgba(155, 127, 247, 0.5);
+  background: rgba(123, 95, 245, 0.08);
+}
+
+.hero-proof-logo {
+  height: 28px;
+  width: auto;
+  flex-shrink: 0;
+  padding: 3px 4px;
+  border-radius: 6px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.hero-proof-link {
+  color: #9b7ff7;
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .hero-proof {
+    margin-top: 18px;
+    font-size: 13px;
+    text-align: left;
+  }
+}
