@@ -2762,22 +2762,21 @@ a { color: inherit; }
    html already keeps nav-h + 24px clear above every jump target. */
 .section[id] { scroll-margin-top: calc(-1 * var(--section-y)); }
 
-/* ── Hero proof: Main One row under the hero buttons ──
-   New classes only. Links down to the Main One camp section. */
+/* ── Hero proof: Main One camp card under the hero buttons ──
+   New classes only. Links down to the Camp 12 recap video (#camp).
+   The logo is the light m1logo-240.png flipped dark with invert(). */
 .hero-proof {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: fit-content;
   max-width: 100%;
-  margin: 22px auto 0;
-  padding: 8px 14px 8px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  margin: 24px auto 0;
+  padding: 8px 8px 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.03);
-  color: rgba(242, 242, 247, 0.72);
-  font-size: 14px;
-  line-height: 1.4;
+  text-align: left;
   text-decoration: none;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
@@ -2788,24 +2787,102 @@ a { color: inherit; }
 }
 
 .hero-proof-logo {
-  height: 28px;
-  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
-  padding: 3px 4px;
-  border-radius: 6px;
-  background: #fff;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: #000;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
-.hero-proof-link {
-  color: #9b7ff7;
-  white-space: nowrap;
+.hero-proof-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  filter: invert(1);
+}
+
+.hero-proof-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hero-proof-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #f2f2f7;
+}
+
+.hero-proof-sub {
+  font-size: 12px;
+  line-height: 1.3;
+  color: rgba(242, 242, 247, 0.6);
+}
+
+.hero-proof-thumb {
+  position: relative;
+  width: 64px;
+  height: 40px;
+  flex-shrink: 0;
+  margin-left: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #111;
+}
+
+.hero-proof-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.hero-proof:hover .hero-proof-thumb img {
+  transform: scale(1.06);
+  opacity: 1;
+}
+
+.hero-proof-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #7b5ff5;
+}
+
+.hero-proof-play svg {
+  width: 10px;
+  height: 10px;
+  margin-left: 1px;
+  fill: #fff;
 }
 
 @media (max-width: 680px) {
   .hero-proof {
     margin-top: 18px;
+  }
+
+  .hero-proof-title {
     font-size: 13px;
-    text-align: left;
   }
 }
