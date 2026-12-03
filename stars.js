@@ -26,7 +26,7 @@ const STAR_COUNT = 340;
 /* Phones get a thinner, smaller, dimmer field. A phone screen is about a
    quarter of a laptop's area, so 340 stars crowd the copy there.
    Desktop values are unchanged. 680px matches the breakpoint in style.css. */
-const STAR_COUNT_NARROW = 120;
+const STAR_COUNT_NARROW = 170;
 const BRIGHT_CHANCE = 0.18;
 const BRIGHT_CHANCE_NARROW = 0.07;
 const NARROW_SIZE_MUL = 0.7;
