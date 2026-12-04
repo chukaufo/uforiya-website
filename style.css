@@ -650,8 +650,9 @@ a { color: inherit; }
 
 .scan-main {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: 4px 10px;
   margin-bottom: 14px;
 }
 
@@ -2310,6 +2311,9 @@ a { color: inherit; }
 
 .so-hero .hero-title { max-width: none; }
 
+/* Its one line is "Sample Organizer", so the headline sizes off that width */
+.hero-title-so { --hero-fit: 11.2; }
+
 /* Measured figures, not marketing ones, so they read as a readout */
 .so-figures {
   display: flex;
@@ -2341,6 +2345,7 @@ a { color: inherit; }
   padding: 13px 26px;
   font-size: 15px;
   font-weight: 500;
+  line-height: 1.2;
   color: var(--purple-light);
   background: var(--purple-faint);
   border: 1px solid var(--line-accent);
@@ -2348,16 +2353,22 @@ a { color: inherit; }
   cursor: default;
 }
 
-.btn-soon::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 8px rgba(0, 240, 255, 0.9);
+.btn-soon-large { padding: 15px 32px; font-size: 16px; }
+
+/* Short wording for phones: the long one shows by default */
+.rt-short, .lbl-short { display: none; }
+.rt-short { white-space: nowrap; }
+
+/* Both download buttons share one row on phones */
+@media (max-width: 680px) {
+  .hero-cta:has(.btn-soon) { flex-direction: row; flex-wrap: nowrap; align-items: stretch; }
+  .hero-cta:has(.btn-soon) > * { flex: 1 1 0; min-width: 0; width: auto; justify-content: center; padding-inline: 12px; }
 }
 
-.btn-soon-large { padding: 15px 32px; font-size: 16px; }
+@media (max-width: 480px) {
+  .rt-long, .lbl-long { display: none; }
+  .rt-short, .lbl-short { display: inline; }
+}
 
 /* The CTA icon is square art rather than the round logo, so it wants a
    corner radius the .cta-logo rule does not give it. */
