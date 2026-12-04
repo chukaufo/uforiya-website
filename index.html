@@ -37,13 +37,12 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@800&family=Syncopate:wght@700&display=swap" rel="stylesheet" />
 
   <!-- Phosphor Icons -->
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
 
-  <link rel="stylesheet" href="style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=26" />
   <!-- ═══════════════════════════════════════════
        STRUCTURED DATA
        The FAQ entries below mirror the visible FAQ section word for word.
@@ -202,7 +201,7 @@
   </style>
   <script>addEventListener('load', function () { document.documentElement.classList.add('wm-ready'); });</script>
 </head>
-<body>
+<body class="has-signal">
 
   <!-- Starfield background -->
   <canvas id="starfield"></canvas>
@@ -276,8 +275,9 @@
         Keep every version.<br />
       </h1>
 
-      <p class="hero-sub hero-sub-solo">
-        A collaboration space for your sessions. Every version and stem stays attached to the track it belongs to.
+      <p class="hero-sub hero-sub-solo hero-sub-split">
+        A collaboration space for your sessions.<br />
+        Every version and stem stays attached to the track it belongs to.
       </p>
 
       <div class="hero-cta">
@@ -306,7 +306,7 @@
       </a>
     </div>
 
-    <div class="hero-shot">
+    <div class="hero-shot hero-shot-home">
       <img
         src="images/projectpage.png"
         alt="A Uforiya project page listing its tracks with duration, BPM and musical key"
@@ -315,23 +315,6 @@
       />
     </div>
   </header>
-
-  <!-- ═══════════════════════════════════════════
-       AUDIENCE BAR
-  ═══════════════════════════════════════════ -->
-  <div class="audience-bar">
-    <div class="section-inner">
-      <p class="audience-label">Built for every role in the record</p>
-      <div class="audience-tags">
-        <span>Producers</span>
-        <span>Recording artists</span>
-        <span>Songwriters</span>
-        <span>Mix engineers</span>
-        <span>Independent labels</span>
-        <span>Recording studios</span>
-      </div>
-    </div>
-  </div>
 
   <!-- ═══════════════════════════════════════════
        FEATURES
@@ -1397,7 +1380,7 @@
   <!-- ═══════════════════════════════════════════
        FINAL CTA
   ═══════════════════════════════════════════ -->
-  <section class="final-cta" data-blackhole-anchor>
+  <section class="final-cta" data-cta-anchor>
     <div class="section-inner final-cta-inner">
       <img src="images/ufologo.png" alt="" class="cta-logo" aria-hidden="true" />
       <h2>Your next record starts here.</h2>
@@ -1442,7 +1425,7 @@
     </div>
   </footer>
 
-  <script src="stars.js?v=4"></script>
+  <script src="stars.js?v=5"></script>
   <script>
     /* SHOT CAROUSEL: native scroll snap handles swiping. Autoplays every
        5 seconds and loops; any manual move restarts the 5 seconds. The

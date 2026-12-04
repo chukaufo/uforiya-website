@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════
    UFORIYA LANDING PAGE
-   Headings: Cabinet Grotesk | Body: Outfit | Utility: Fira Code
+   Headings: Syne | Body: DM Sans | Utility: JetBrains Mono
 
    Consolidated: the old "append below" block has been merged into the
    rules it was overriding, and selectors for markup that no longer
@@ -12,6 +12,8 @@
   --purple:        #7b5ff5;
   --purple-light:  #9b7ff7;
   --purple-faint:  rgba(123, 95, 245, 0.14);
+  --purple-hover:  #8a70f6;
+  --purple-press:  #6c51e6;
   --cyan:          #00f0ff;
   --bg:            #050507;
   --surface:       rgba(13, 13, 20, 0.72);
@@ -19,19 +21,31 @@
   --line:          rgba(255, 255, 255, 0.08);
   --line-strong:   rgba(255, 255, 255, 0.16);
   --line-accent:   rgba(123, 95, 245, 0.32);
-  --ink:           #f2f2f7;
-  --ink-2:         #9299aa;
-  --ink-3:         #7a8194;
+  --ink:           #ece9f7;
+  --ink-2:         #b9b3d3;
+  --ink-3:         #8b85a8;
 
-  /* Type */
-  --f-display: 'Cabinet Grotesk', system-ui, sans-serif;
-  --f-body:    'Outfit', system-ui, sans-serif;
-  --f-mono:    'Fira Code', ui-monospace, monospace;
+  /* Type: the same three faces as the web app */
+  --f-display: 'Syne', system-ui, sans-serif;
+  --f-body:    'DM Sans', system-ui, sans-serif;
+  --f-mono:    'JetBrains Mono', ui-monospace, monospace;
 
-  /* Radius */
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 18px;
+  /* Hero headline face. Fit values are the widest line ("Invite
+     collaborators.") and the longest word ("collaborators.") in ems,
+     so the headline sizes itself to never wrap mid line or overflow. */
+  --f-hero:         'Unbounded', system-ui, sans-serif;
+  --hero-weight:    800;
+  --hero-track:     -0.02em;
+  --hero-fit:       12.6;
+  --hero-fit-phone: 8.8;
+
+  /* Section labels beside the Saturn icon */
+  --f-label: 'Syncopate', system-ui, sans-serif;
+
+  /* Radius: tight, instrument panel corners */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
 
   /* Layout */
   --max: 1160px;
@@ -62,6 +76,8 @@ img { max-width: 100%; display: block; }
 
 a { color: inherit; }
 
+::selection { background: var(--purple); color: #fff; }
+
 :focus-visible {
   outline: 2px solid var(--purple-light);
   outline-offset: 3px;
@@ -86,8 +102,28 @@ a { color: inherit; }
 .skip-link:focus { top: 12px; }
 
 /* ── Starfield ──
-   No fade mask here: the blackhole is drawn onto this same canvas and
+   No fade mask here: the ringed planet is drawn onto this same canvas and
    lives at the bottom of the page, so masking the lower half would hide it. */
+/* ── Signal rings and scanlines (homepage test, body.has-signal) ──
+   Same recipe as chukaufo.xyz: faint rings from the top right behind the
+   stars, fine horizontal lines over them, both under the content. */
+.has-signal::before,
+.has-signal::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.has-signal::before {
+  background: repeating-radial-gradient(circle at 88% -12%, transparent 0 139px, rgba(155, 127, 247, 0.045) 139px 140px);
+}
+
+.has-signal::after {
+  background: repeating-linear-gradient(180deg, rgba(236, 233, 245, 0.022) 0 1px, transparent 1px 4px);
+}
+
 #starfield {
   position: fixed;
   inset: 0;
@@ -118,12 +154,12 @@ a { color: inherit; }
 }
 
 .section-head {
-  max-width: 720px;
+  max-width: 1000px;
   margin-bottom: 64px;
 }
 
-/* Wide heads carry more copy, so they get a little more room */
-.section-head-wide { max-width: 780px; }
+/* Syne runs wide, so every head gets the same full width */
+.section-head-wide { max-width: 1000px; }
 
 /* Label: sentence case with a small Saturn in front. The planet is
    painted as the background so the ring and moon can layer over it.
@@ -133,9 +169,11 @@ a { color: inherit; }
   display: inline-block;
   padding-left: 32px;
   margin-bottom: 20px;
-  font-family: var(--f-body);
-  font-size: 14.5px;
-  font-weight: 500;
+  font-family: var(--f-label);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   line-height: 20px;
   color: var(--ink-2);
   background:
@@ -197,17 +235,17 @@ a { color: inherit; }
 .section-title {
   max-width: 20ch;
   font-family: var(--f-display);
-  font-size: clamp(32px, 4.4vw, 52px);
+  font-size: clamp(28px, 4.4vw, 56px);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.032em;
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--ink);
   text-wrap: balance;
 }
 
 .section-sub {
   max-width: 60ch;
-  font-size: 16px;
+  font-size: 18px;
   color: var(--ink-2);
   line-height: 1.7;
   margin-top: 20px;
@@ -308,6 +346,7 @@ a { color: inherit; }
 
 .nav-link-quiet {
   font-size: 14px;
+  font-weight: 500;
   color: var(--ink-2);
   text-decoration: none;
   white-space: nowrap;
@@ -320,71 +359,46 @@ a { color: inherit; }
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  padding: 9px 20px;
+  padding: 9px 18px;
   color: #fff;
-  font-size: 14px;
-  font-weight: 500;
+  font: 500 14px/1.2 var(--f-body);
+  border: 1px solid transparent;
   border-radius: var(--r-sm);
   text-decoration: none;
   white-space: nowrap;
-  background-image: linear-gradient(100deg, #6b4ff0 0%, #8b6bf7 50%, #5b7ff5 100%);
-  background-size: 200% 100%;
-  background-position: 0% 50%;
-  transition: background-position 0.55s ease;
+  background: var(--purple);
+  transition: background-color 0.15s ease;
 }
 
-.btn-open-app:hover { background-position: 100% 50%; }
+.btn-open-app:hover { background: var(--purple-hover); }
+.btn-open-app:active { background: var(--purple-press); }
 
 /* ═══════════════════════════════════════════════
    BUTTONS
 ═══════════════════════════════════════════════ */
 
-/* Gradient fill sits on a wide background so hover can slide it, and a
-   highlight sweeps across on top. */
+/* One flat colour. Hover a shade lighter, press a shade darker */
 .btn-primary {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 13px 28px;
+  gap: 10px;
+  padding: 13px 26px;
   color: #fff;
-  font-size: 15px;
-  font-weight: 500;
+  font: 500 15px/1.2 var(--f-body);
+  border: 1px solid transparent;
   border-radius: var(--r-sm);
   text-decoration: none;
-  overflow: hidden;
-  isolation: isolate;
-  background-image: linear-gradient(100deg, #6b4ff0 0%, #8b6bf7 45%, #5b7ff5 100%);
-  background-size: 200% 100%;
-  background-position: 0% 50%;
-  box-shadow: 0 6px 22px rgba(123, 95, 245, 0.28);
-  transition: background-position 0.55s ease, transform 0.18s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  background: var(--purple);
+  transition: background-color 0.15s ease;
 }
 
-.btn-primary:hover {
-  background-position: 100% 50%;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 30px rgba(123, 95, 245, 0.42);
-}
+.btn-primary:hover { background: var(--purple-hover); }
+.btn-primary:active { background: var(--purple-press); }
 
-.btn-primary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    100deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.24) 50%,
-    transparent 80%
-  );
-  transform: translateX(-120%);
-  transition: transform 0.7s ease;
-  pointer-events: none;
-}
-
-.btn-primary:hover::after { transform: translateX(120%); }
-
-.btn-primary.btn-large { padding: 15px 34px; font-size: 16px; }
+.btn-primary.btn-large { padding: 15px 32px; font-size: 16px; }
 
 .btn-ghost {
   display: inline-flex;
@@ -393,14 +407,18 @@ a { color: inherit; }
   padding: 13px 26px;
   background: transparent;
   color: var(--ink-2);
-  font-size: 15px;
+  font: 500 15px/1.2 var(--f-body);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-sm);
   text-decoration: none;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.btn-ghost:hover { color: var(--ink); border-color: rgba(255,255,255,0.3); }
+.btn-ghost:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.28);
+}
 
 /* ═══════════════════════════════════════════════
    HERO
@@ -414,7 +432,7 @@ a { color: inherit; }
 }
 
 .hero-inner {
-  max-width: 720px;
+  max-width: 1100px;
   margin: 0 auto;
 }
 
@@ -517,20 +535,21 @@ a { color: inherit; }
 }
 
 .hero-title {
-  font-family: var(--f-display);
-  font-size: clamp(40px, 6.4vw, 74px);
-  font-weight: 800;
+  font-family: var(--f-hero);
+  /* Sized off --hero-fit so each line of the headline stays whole */
+  font-size: clamp(28px, calc((100vw - 48px) / var(--hero-fit)), 60px);
+  font-weight: var(--hero-weight);
   line-height: 1.04;
-  letter-spacing: -0.035em;
+  letter-spacing: var(--hero-track);
   color: var(--ink);
   margin-bottom: 24px;
 }
 
 .hero-sub {
-  font-size: clamp(15.5px, 1.5vw, 18px);
+  font-size: clamp(17px, 1.6vw, 20px);
   color: var(--ink-2);
-  line-height: 1.72;
-  max-width: 560px;
+  line-height: 1.6;
+  max-width: 600px;
   margin: 0 auto 14px;
 }
 
@@ -552,8 +571,12 @@ a { color: inherit; }
   margin-bottom: 14px;
 }
 
+/* Homepage subline: one sentence per line, so the box is wide enough
+   for the longer second sentence */
+.hero-sub-split { max-width: 720px; }
+
 .hero-note {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-3);
 }
 
@@ -581,6 +604,9 @@ a { color: inherit; }
   z-index: -1;
 }
 
+/* Homepage only: the space under the screenshot before the first section */
+.hero-shot-home { margin-bottom: 96px; }
+
 .hero-shot-img {
   width: 100%;
   height: auto;
@@ -590,45 +616,114 @@ a { color: inherit; }
 }
 
 /* ═══════════════════════════════════════════════
-   AUDIENCE BAR
+   SCAN RESULT BAND (Sample Organizer page)
+   A measured run, shown the way the app shows it: the headline figure,
+   a bar for how much of the library it frees, three figures under it.
 ═══════════════════════════════════════════════ */
 
-.audience-bar {
+.scan-band {
   position: relative;
   z-index: 1;
   margin-top: 96px;
-  padding-block: 40px;
+  padding-block: 48px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  text-align: center;
 }
 
-.audience-label {
-  font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+/* The band draws the rule, so the next section skips its own */
+.scan-band + .section { border-top: none; }
+
+.scan-result {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 24px 20px;
+  background: #0d0b19;
+  border: 1px solid var(--line-accent);
+  border-radius: var(--r-md);
+}
+
+.scan-caption {
+  margin-bottom: 14px;
+  font-size: 14px;
   color: var(--ink-3);
-  margin-bottom: 18px;
 }
 
-.audience-tags {
+.scan-main {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  align-items: baseline;
   gap: 10px;
+  margin-bottom: 14px;
 }
 
-.audience-tags span {
-  padding: 6px 15px;
-  font-size: 13px;
+.scan-main strong {
+  font-family: var(--f-display);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.scan-main span {
+  font-size: 16px;
   color: var(--ink-2);
-  border: 1px solid var(--line);
-  border-radius: 100px;
 }
 
-/* Audience bar already draws the rule, so the next section skips its own */
-.audience-bar + .section { border-top: none; }
+.scan-track {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.scan-fill {
+  display: block;
+  width: var(--fill);
+  height: 100%;
+  border-radius: 4px;
+  background: var(--purple);
+}
+
+.scan-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.scan-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.scan-stats div {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+
+.scan-stats div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.scan-stats strong {
+  display: block;
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.scan-stats span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
 
 /* ═══════════════════════════════════════════════
    REVEAL
@@ -686,16 +781,16 @@ a { color: inherit; }
 
 .feature-card h3 {
   font-family: var(--f-display);
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 700;
   letter-spacing: -0.01em;
-  margin-bottom: 9px;
+  margin-bottom: 10px;
 }
 
 .feature-card p {
-  font-size: 14.5px;
+  font-size: 16px;
   color: var(--ink-2);
-  line-height: 1.68;
+  line-height: 1.65;
 }
 
 /* ═══════════════════════════════════════════════
@@ -794,20 +889,20 @@ a { color: inherit; }
 
 .shot-title {
   font-family: var(--f-display);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   color: var(--ink);
 }
 
 .shot-desc {
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--ink-2);
   line-height: 1.6;
 }
 
 /* The lead caption gets more room, so let the description breathe */
 .showcase-lead figcaption { padding-top: 16px; }
-.showcase-lead .shot-title { font-size: 16px; }
+.showcase-lead .shot-title { font-size: 18px; }
 
 .showcase-cta {
   display: flex;
@@ -893,14 +988,14 @@ a { color: inherit; }
 
 .tool-tab-name {
   font-family: var(--f-display);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: inherit;
 }
 
 .tool-tab-desc {
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.4;
   color: var(--ink-3);
 }
@@ -949,8 +1044,8 @@ a { color: inherit; }
 
 .tool-panel-head h3 {
   font-family: var(--f-display);
-  font-size: 24px;
-  font-weight: 700;
+  font-size: 30px;
+  font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
@@ -979,7 +1074,7 @@ a { color: inherit; }
 }
 
 .tool-panel-lead {
-  font-size: 15.5px;
+  font-size: 17px;
   color: var(--ink-2);
   line-height: 1.75;
   max-width: 60ch;
@@ -996,7 +1091,7 @@ a { color: inherit; }
 .tool-uses li {
   position: relative;
   padding-left: 20px;
-  font-size: 14.5px;
+  font-size: 16px;
   color: var(--ink-2);
   line-height: 1.6;
 }
@@ -1049,14 +1144,14 @@ a { color: inherit; }
 
 .access-title {
   font-family: var(--f-display);
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.01em;
   margin-bottom: 10px;
 }
 
 .access-desc {
-  font-size: 14px;
+  font-size: 15.5px;
   color: var(--ink-2);
   line-height: 1.65;
 }
@@ -1139,14 +1234,14 @@ a { color: inherit; }
 
 .step-body h3 {
   font-family: var(--f-display);
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.01em;
   margin-bottom: 8px;
 }
 
 .step-body p {
-  font-size: 15.5px;
+  font-size: 17px;
   color: var(--ink-2);
   line-height: 1.72;
 }
@@ -1253,7 +1348,7 @@ a { color: inherit; }
 
 .plan-name {
   font-family: var(--f-display);
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.01em;
   margin-bottom: 14px;
@@ -1262,11 +1357,12 @@ a { color: inherit; }
 .plan-price { display: flex; align-items: baseline; }
 
 .price-amount {
-  font-family: var(--f-display);
-  font-size: 38px;
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-family: var(--f-mono);
+  font-size: 44px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .plan-period {
@@ -1277,7 +1373,7 @@ a { color: inherit; }
 }
 
 .plan-desc {
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--ink-2);
   line-height: 1.62;
   margin-top: 18px;
@@ -1296,7 +1392,7 @@ a { color: inherit; }
 .plan-features li {
   position: relative;
   padding-left: 19px;
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--ink-2);
 }
 
@@ -1304,7 +1400,7 @@ a { color: inherit; }
   content: '';
   position: absolute;
   left: 0;
-  top: 8px;
+  top: 10px;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -1314,10 +1410,9 @@ a { color: inherit; }
 .btn-plan {
   display: block;
   margin-top: auto;
-  padding: 11px 20px;
+  padding: 12px 20px;
   text-align: center;
-  font-size: 14px;
-  font-weight: 500;
+  font: 500 14px/1.2 var(--f-body);
   color: var(--ink-2);
   background: transparent;
   border: 1px solid var(--line-strong);
@@ -1334,14 +1429,16 @@ a { color: inherit; }
 .btn-plan-primary {
   color: #fff;
   background: var(--purple);
-  border-color: var(--purple);
+  border-color: transparent;
 }
 
 .btn-plan-primary:hover {
   color: #fff;
-  background: var(--purple-light);
-  border-color: var(--purple-light);
+  background: var(--purple-hover);
+  border-color: transparent;
 }
+
+.btn-plan-primary:active { background: var(--purple-press); }
 
 .pricing-note {
   max-width: 620px;
@@ -1378,9 +1475,9 @@ a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 18px 22px;
+  padding: 20px 22px;
   font-family: var(--f-display);
-  font-size: 15.5px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink-2);
@@ -1420,7 +1517,7 @@ a { color: inherit; }
 .faq-answer p {
   padding-top: 16px;
   border-top: 1px solid var(--line);
-  font-size: 14.5px;
+  font-size: 16px;
   color: var(--ink-2);
   line-height: 1.75;
   max-width: 68ch;
@@ -1659,10 +1756,10 @@ a { color: inherit; }
 .form-note a:hover { color: var(--ink); }
 
 /* ═══════════════════════════════════════════════
-   FINAL CTA + SINGULARITY
-   The blackhole is drawn on the starfield canvas and anchored to this
-   section via the data-blackhole-anchor attribute. Leave the markup and
-   the logo above it alone.
+   FINAL CTA
+   The ringed planet on the starfield canvas is anchored to this section
+   via the data-cta-anchor attribute. Leave the markup and the logo above
+   it alone.
 ═══════════════════════════════════════════════ */
 
 .final-cta {
@@ -1694,18 +1791,19 @@ a { color: inherit; }
 }
 
 .final-cta h2 {
+  margin: 0 auto 22px;
   font-family: var(--f-display);
-  font-size: clamp(28px, 4.2vw, 46px);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  margin-bottom: 16px;
+  font-size: clamp(36px, 6vw, 84px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  text-wrap: balance;
 }
 
 .final-cta p {
-  max-width: 470px;
+  max-width: 520px;
   margin: 0 auto 32px;
-  font-size: 16px;
+  font-size: 18px;
   color: var(--ink-2);
   line-height: 1.7;
 }
@@ -2082,8 +2180,13 @@ a { color: inherit; }
   .nav-actions { gap: 12px; }
 
   .hero { padding-top: calc(var(--nav-h) + 52px); }
+  .hero-title { font-size: min(36px, calc((100vw - 40px) / var(--hero-fit-phone))); }
   .hero-shot { margin-top: 52px; }
-  .audience-bar { margin-top: 64px; padding-block: 32px; }
+  .hero-shot-home { margin-bottom: 64px; }
+  .scan-band { margin-top: 64px; padding-block: 32px; }
+  .scan-result { padding: 20px 18px 16px; }
+  .scan-main strong { font-size: 36px; }
+  .scan-stats strong { font-size: 18px; }
 
   .section-head { margin-bottom: 44px; }
 
@@ -2102,18 +2205,18 @@ a { color: inherit; }
 
   .tool-panel { padding: 24px 20px; }
   .tool-panel-head { gap: 12px; padding-bottom: 16px; margin-bottom: 18px; }
-  .tool-panel-head h3 { font-size: 21px; }
-  .tool-panel-lead { font-size: 15px; }
+  .tool-panel-head h3 { font-size: 24px; }
+  .tool-panel-lead { font-size: 16px; }
 
   .access-card { padding: 26px 22px; }
 
   .tools-steps { margin-top: 40px; }
   .step { gap: 18px; padding-block: 24px; }
   .step-index { min-width: 24px; font-size: 11px; }
-  .step-body h3 { font-size: 17px; }
-  .step-body p { font-size: 14.5px; }
+  .step-body h3 { font-size: 19px; }
+  .step-body p { font-size: 16px; }
 
-  .faq-item summary { padding: 16px 18px; font-size: 14.5px; }
+  .faq-item summary { padding: 16px 18px; font-size: 16px; }
   .faq-answer { padding: 0 18px 18px; }
 
   .final-cta { padding-block: 110px 96px; }
@@ -2426,7 +2529,7 @@ a { color: inherit; }
   color: var(--ink-2);
 }
 
-/* Same gradient and slide as .btn-open-app */
+/* Same fill as .btn-open-app */
 .so-callout-cta {
   flex-shrink: 0;
   display: inline-flex;
@@ -2434,17 +2537,15 @@ a { color: inherit; }
   gap: 7px;
   margin-left: 6px;
   padding: 9px 14px 9px 16px;
-  font-size: 14px;
-  font-weight: 500;
+  font: 500 14px/1.2 var(--f-body);
   color: #fff;
+  border: 1px solid transparent;
   border-radius: var(--r-sm);
-  background-image: linear-gradient(100deg, #6b4ff0 0%, #8b6bf7 50%, #5b7ff5 100%);
-  background-size: 200% 100%;
-  background-position: 0% 50%;
-  transition: background-position 0.55s ease;
+  background: var(--purple);
+  transition: background-color 0.15s ease;
 }
 
-.so-callout:hover .so-callout-cta { background-position: 100% 50%; }
+.so-callout:hover .so-callout-cta { background: var(--purple-hover); }
 
 .so-callout-cta i {
   font-size: 14px;
@@ -2501,7 +2602,7 @@ a { color: inherit; }
   padding-top: 16px;
 }
 
-.carousel-slide .shot-title { font-size: 16px; }
+.carousel-slide .shot-title { font-size: 18px; }
 
 /* Full section width, so its edges line up with the Projects shot above. */
 .shot-carousel {
@@ -2527,8 +2628,8 @@ a { color: inherit; }
 
 .carousel-btn.carousel-toggle:hover:not(:disabled) {
   color: #fff;
-  background: var(--purple-light);
-  border-color: var(--purple-light);
+  background: var(--purple-hover);
+  border-color: var(--purple-hover);
 }
 
 .carousel-btn {
@@ -2584,12 +2685,20 @@ a { color: inherit; }
 .ps-shot figcaption { flex: none; }
 .ps-shot img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
-/* Tighter cards so the column sits close to the image's height */
+/* Compact cards: icon and title share a row, so the column ends level
+   with the screenshot and the two read as one row of a table */
 .ps-layout .features-grid { grid-template-columns: 1fr; }
-.ps-layout .feature-card { padding: 20px 22px; }
-.ps-layout .feature-icon { font-size: 18px; margin-bottom: 10px; }
-.ps-layout .feature-card h3 { font-size: 16px; margin-bottom: 6px; }
-.ps-layout .feature-card p { font-size: 13.5px; line-height: 1.6; }
+.ps-layout .feature-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  column-gap: 10px;
+  padding: 16px 20px;
+}
+.ps-layout .feature-icon { font-size: 18px; margin: 0; }
+.ps-layout .feature-card h3 { font-size: 17px; margin: 0; }
+.ps-layout .feature-card p { grid-column: 1 / -1; margin-top: 6px; font-size: 14px; line-height: 1.55; }
 
 /* Camp 12 recap: 16:9 thumbnail, swapped for the YouTube player on click */
 /* Same 2fr / 1fr columns and gap as .ps-layout above, so the video lines
@@ -2604,7 +2713,7 @@ a { color: inherit; }
 .ps-video-frame {
   position: relative;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
+  border-radius: var(--r-md);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: #000;
@@ -2617,22 +2726,22 @@ a { color: inherit; }
 .ps-camp .feature-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   height: 100%;
   box-sizing: border-box;
-  padding: 20px 22px;
+  padding: 16px 20px;
 }
-.ps-camp .feature-card h3 { font-size: 16px; margin: 0; }
+.ps-camp .feature-card h3 { font-size: 17px; margin: 0; }
 .ps-camp-head { display: flex; align-items: center; gap: 12px; }
 .ps-camp-logo { flex: none; width: 56px; height: auto; padding: 5px 6px; background: #fff; border-radius: 8px; }
-.ps-camp .feature-card p { font-size: 13.5px; line-height: 1.6; margin: 0; }
+.ps-camp .feature-card p { font-size: 14px; line-height: 1.5; margin: 0; }
 .ps-camp-list {
   list-style: none;
   margin: 4px 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 .ps-camp-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; }
 .ps-camp-list i { font-size: 18px; color: #9b7ff7; margin-top: 2px; }
@@ -2649,16 +2758,32 @@ a { color: inherit; }
   text-decoration: none;
 }
 .ps-video-ig:hover { color: #fff; }
-@media (max-width: 900px) {
+@media (max-width: 1150px) {
   .ps-video { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (max-width: 600px) {
   .ps-video { margin-top: 24px; }
 }
 
-@media (max-width: 900px) {
+/* Below 1150px the columns get too narrow to stay level, so the section
+   stacks: shot on top, the four cards two by two under it */
+@media (max-width: 1150px) {
   .ps-layout { grid-template-columns: 1fr; }
   .ps-shot img { height: auto; }
+  .ps-layout .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .ps-layout .features-grid { grid-template-columns: 1fr; }
+}
+
+/* Side by side, the caption hangs under the shot, so the shot and the
+   cards end on the same line, like the video row below */
+@media (min-width: 1151px) {
+  .ps-shot { position: relative; }
+  .ps-shot figcaption { position: absolute; top: 100%; left: 0; right: 0; }
+  .ps-layout { margin-bottom: 60px; }
+  .ps-video { margin-top: 0; }
 }
 
 /* ═══════════════════════════════════════════════
@@ -2668,7 +2793,7 @@ a { color: inherit; }
   margin-top: 40px;
   padding: 28px 28px 30px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--r-md);
   background: #0d0c17;
 }
 .install-head h3 { font-family: var(--f-display); font-size: 20px; color: var(--ink); margin: 0 0 6px; }
@@ -2689,7 +2814,7 @@ a { color: inherit; }
   gap: 12px;
   padding: 14px 16px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   background: #110f1e;
 }
 .install-num {
@@ -2748,7 +2873,7 @@ a { color: inherit; }
   margin: 24px auto 0;
   padding: 8px 8px 8px 10px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   background: rgba(255, 255, 255, 0.03);
   text-align: left;
   text-decoration: none;
@@ -2795,13 +2920,13 @@ a { color: inherit; }
   font-size: 14px;
   font-weight: 500;
   line-height: 1.3;
-  color: #f2f2f7;
+  color: var(--ink);
 }
 
 .hero-proof-sub {
   font-size: 12px;
   line-height: 1.3;
-  color: rgba(242, 242, 247, 0.6);
+  color: var(--ink-3);
 }
 
 .hero-proof-thumb {
@@ -2877,7 +3002,7 @@ a { color: inherit; }
     gap: 16px;
     margin-top: 36px;
     padding: 12px 12px 12px 14px;
-    border-radius: 18px;
+    border-radius: var(--r-md);
   }
 
   .hero-proof-logo {

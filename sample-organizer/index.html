@@ -27,12 +27,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@800&family=Syncopate:wght@700&display=swap" rel="stylesheet" />
 
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
 
-  <link rel="stylesheet" href="../style.css?v=12" />
+  <link rel="stylesheet" href="../style.css?v=14" />
 
   <script type="application/ld+json">
   {
@@ -179,14 +178,18 @@
        Real figures from a real library. A claim like this is only worth
        making if it is a measurement, so it is labelled as one.
   ═══════════════════════════════════════════ -->
-  <div class="audience-bar">
+  <div class="scan-band">
     <div class="section-inner">
-      <p class="audience-label">Run against one producer's library — 4,817 audio files, 4.5GB</p>
-      <div class="so-figures">
-        <span><strong>443MB</strong> reclaimable</span>
-        <span><strong>568</strong> files removable</span>
-        <span><strong>408</strong> duplicate groups</span>
-        <span><strong>1 second</strong> to scan</span>
+      <div class="scan-result">
+        <p class="scan-caption">Run against one producer's library: 48,170 audio files, 45.4GB</p>
+        <div class="scan-main"><strong>41.3GB</strong><span>reclaimable</span></div>
+        <div class="scan-track" role="img" aria-label="41.3GB of a 45.4GB library is reclaimable"><span class="scan-fill" style="--fill: 91%"></span></div>
+        <div class="scan-scale"><span>0</span><span>45.4GB library</span></div>
+        <div class="scan-stats">
+          <div><strong>43,921</strong><span>files removable</span></div>
+          <div><strong>4,249</strong><span>duplicate groups</span></div>
+          <div><strong>91%</strong><span>of the library</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -405,7 +408,7 @@
   <!-- ═══════════════════════════════════════════
        FINAL CTA
   ═══════════════════════════════════════════ -->
-  <section class="final-cta" data-blackhole-anchor>
+  <section class="final-cta" data-cta-anchor>
     <div class="section-inner final-cta-inner">
       <img src="../images/sample/uforiya-sample-icon.png" alt="" class="cta-logo" aria-hidden="true" />
       <h2>Get your kits down to what you actually have.</h2>
@@ -448,7 +451,7 @@
     </div>
   </footer>
 
-  <script src="../stars.js?v=4"></script>
+  <script src="../stars.js?v=5"></script>
   <script>
     /* Navbar scroll state — same behaviour as the landing page */
     const navbar = document.getElementById('navbar');

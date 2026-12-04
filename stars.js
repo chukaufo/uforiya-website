@@ -7,19 +7,10 @@ let mouse = { x: -9999, y: -9999 };
 let clicks = [];
 let scrollY = 0;
 
-/* The blackhole is anchored to the final CTA section above the footer.
-   Its screen position is recalculated every frame from that element's
-   bounding box, so it scrolls with the page while the canvas stays fixed. */
-const blackhole = {
-  x: 0,
-  y: 0,
-  radius: 30,
-  pullRadius: 260,
-  angle: 0,
-  visible: false,
-};
-
-let bhAnchor = null;
+/* The final CTA section anchors the ringed planet and the warp trigger.
+   Positions are recalculated every frame from its bounding box, so they
+   scroll with the page while the canvas stays fixed. */
+let ctaAnchor = null;
 
 const STAR_COUNT = 340;
 
@@ -98,11 +89,6 @@ window.addEventListener("touchstart", (e) => {
 function resizeCanvas() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-
-  // Scale the blackhole down on narrow screens so it stays in proportion
-  const narrow = canvas.width < 700;
-  blackhole.radius = narrow ? 20 : 30;
-  blackhole.pullRadius = narrow ? 165 : 260;
 
   createStars();
   createNebulae();
@@ -263,12 +249,12 @@ const PLANET = {
 };
 
 function updatePlanetPosition() {
-  if (!bhAnchor) {
+  if (!ctaAnchor) {
     PLANET.visible = false;
     return;
   }
 
-  const rect = bhAnchor.getBoundingClientRect();
+  const rect = ctaAnchor.getBoundingClientRect();
   const r = Math.max(24, Math.min(canvas.width, canvas.height) * 0.036);
 
   PLANET.x = rect.left + rect.width * PLANET.fx;
@@ -367,7 +353,7 @@ function triggerWarp() {
 function initWarpTriggers() {
   const targets = [
     document.getElementById("pricing"),
-    document.querySelector("[data-blackhole-anchor]"),
+    document.querySelector("[data-cta-anchor]"),
   ].filter(Boolean);
 
   if (!targets.length || reducedMotion) return;
@@ -386,97 +372,12 @@ function initWarpTriggers() {
   targets.forEach((t) => observer.observe(t));
 }
 
-/* Recompute the blackhole's on screen position from its anchor element */
-function updateBlackholePosition() {
-  if (!bhAnchor) {
-    blackhole.visible = false;
-    return;
-  }
-
-  const rect = bhAnchor.getBoundingClientRect();
-
-  // Sits slightly above and right of the CTA centre so it does not
-  // sit directly behind the heading text
-  blackhole.x = rect.left + rect.width * 0.5 + rect.width * 0.22;
-  blackhole.y = rect.top + rect.height * 0.42;
-
-  // Only run the gravity and draw passes when it is actually on screen
-  blackhole.visible =
-    rect.bottom > -blackhole.pullRadius &&
-    rect.top < canvas.height + blackhole.pullRadius;
-}
-
-/* ── Draw the blackhole ── */
-
-function drawBlackhole() {
-  blackhole.angle += 0.004;
-
-  // Outer haze
-  const glow = ctx.createRadialGradient(
-    blackhole.x, blackhole.y, blackhole.radius,
-    blackhole.x, blackhole.y, blackhole.pullRadius * 0.75
-  );
-  glow.addColorStop(0, "rgba(123,95,245,0.10)");
-  glow.addColorStop(0.55, "rgba(123,95,245,0.04)");
-  glow.addColorStop(1, "rgba(123,95,245,0)");
-  ctx.beginPath();
-  ctx.arc(blackhole.x, blackhole.y, blackhole.pullRadius * 0.75, 0, Math.PI * 2);
-  ctx.fillStyle = glow;
-  ctx.fill();
-
-  // Accretion disk, flattened and slowly rotating
-  ctx.save();
-  ctx.translate(blackhole.x, blackhole.y);
-  ctx.rotate(blackhole.angle);
-  ctx.scale(1, 0.26);
-
-  const diskOuter = blackhole.radius + 30;
-  const disk = ctx.createRadialGradient(0, 0, blackhole.radius * 0.9, 0, 0, diskOuter);
-  disk.addColorStop(0, "rgba(190,170,255,0.62)");
-  disk.addColorStop(0.35, "rgba(123,95,245,0.30)");
-  disk.addColorStop(0.7, "rgba(0,240,255,0.10)");
-  disk.addColorStop(1, "rgba(123,95,245,0)");
-  ctx.beginPath();
-  ctx.arc(0, 0, diskOuter, 0, Math.PI * 2);
-  ctx.fillStyle = disk;
-  ctx.fill();
-  ctx.restore();
-
-  // Second disk counter rotating at a different tilt, adds depth
-  ctx.save();
-  ctx.translate(blackhole.x, blackhole.y);
-  ctx.rotate(-blackhole.angle * 0.6);
-  ctx.scale(1, 0.14);
-  const disk2 = ctx.createRadialGradient(0, 0, blackhole.radius, 0, 0, blackhole.radius + 46);
-  disk2.addColorStop(0, "rgba(155,127,247,0.32)");
-  disk2.addColorStop(1, "rgba(123,95,245,0)");
-  ctx.beginPath();
-  ctx.arc(0, 0, blackhole.radius + 46, 0, Math.PI * 2);
-  ctx.fillStyle = disk2;
-  ctx.fill();
-  ctx.restore();
-
-  // The void itself, painted in the page background colour
-  ctx.beginPath();
-  ctx.arc(blackhole.x, blackhole.y, blackhole.radius, 0, Math.PI * 2);
-  ctx.fillStyle = "#050507";
-  ctx.fill();
-
-  // Event horizon rim
-  ctx.beginPath();
-  ctx.arc(blackhole.x, blackhole.y, blackhole.radius, 0, Math.PI * 2);
-  ctx.strokeStyle = "rgba(175,150,255,0.45)";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-}
-
 /* ── Main loop ── */
 
 function animate() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   drawNebulae();
-  updateBlackholePosition();
   updatePlanetPosition();
   drawPlanet();  
 
@@ -530,53 +431,14 @@ function animate() {
       }
     }
 
-    /* Blackhole gravity and absorption */
-    let inPull = false;
-
-    if (blackhole.visible) {
-      const bdx = blackhole.x - px;
-      const bdy = blackhole.y - py;
-      const bdist = Math.hypot(bdx, bdy);
-
-      if (bdist < blackhole.pullRadius && bdist > 0) {
-        inPull = true;
-
-        // Pull ramps up sharply as the star closes in
-        const falloff = 1 - bdist / blackhole.pullRadius;
-        const pull = falloff * falloff * 1.1;
-
-        star.vx += (bdx / bdist) * pull;
-        star.vy += (bdy / bdist) * pull;
-
-        // Tangential component so stars spiral in rather than fall straight
-        const swirl = falloff * 0.55;
-        star.vx += (-bdy / bdist) * swirl;
-        star.vy += (bdx / bdist) * swirl;
-      }
-
-      // Swallowed: respawn somewhere else on the field
-      if (bdist < blackhole.radius + 5) {
-        star.x = Math.random() * canvas.width;
-        star.y = Math.random() * canvas.height;
-        star.baseX = star.x;
-        star.baseY = star.y;
-        star.vx = 0;
-        star.vy = 0;
-        continue;
-      }
-    }
-
     /* Physics: friction, then spring back toward the rest position */
     star.vx *= 0.9;
     star.vy *= 0.9;
     star.x += star.vx;
     star.y += star.vy;
 
-    // The spring is suspended while the blackhole has hold of the star
-    if (!inPull) {
-      star.x += (star.baseX - star.x) * 0.04;
-      star.y += (star.baseY - star.y) * 0.04;
-    }
+    star.x += (star.baseX - star.x) * 0.04;
+    star.y += (star.baseY - star.y) * 0.04;
 
     /* Warp streak: a short trail radiating from screen centre, layered
        underneath the normal draw so the star itself still reads on top */
@@ -663,8 +525,6 @@ function animate() {
     }
   }
 
-  if (blackhole.visible) drawBlackhole();
-
   /* Shooting stars */
   for (let i = shootingStars.length - 1; i >= 0; i--) {
     const s = shootingStars[i];
@@ -698,14 +558,13 @@ function animate() {
 /* ── Boot ── */
 
 function init() {
-  bhAnchor = document.querySelector("[data-blackhole-anchor]");
+  ctaAnchor = document.querySelector("[data-cta-anchor]");
   scrollY = window.scrollY;
   resizeCanvas();
   initWarpTriggers();
 
   if (reducedMotion) {
     // Draw a single static frame and stop
-    updateBlackholePosition();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     drawNebulae();
     drawPlanet();
@@ -727,7 +586,6 @@ function init() {
       ctx.fillStyle = `rgba(${star.color}, ${star.opacity})`;
       ctx.fill();
     }
-    if (blackhole.visible) drawBlackhole();
     return;
   }
 
