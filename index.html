@@ -42,7 +42,7 @@
   <!-- Phosphor Icons -->
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
 
-  <link rel="stylesheet" href="style.css?v=27" />
+  <link rel="stylesheet" href="style.css?v=28" />
   <!-- ═══════════════════════════════════════════
        STRUCTURED DATA
        The FAQ entries below mirror the visible FAQ section word for word.
@@ -250,7 +250,17 @@
         <a href="https://uforiya.space" class="btn-open-app" target="_blank" rel="noopener">
           Open app
         </a>
+        <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
+    </div>
+
+    <!-- Up to 620px wide the links above are hidden, so they live here -->
+    <div class="nav-menu" id="nav-menu" hidden>
+      <a href="/sample-organizer/">Sample Organizer</a>
+      <a href="#tools">Audio tools</a>
+      <a href="#feedback">Send feedback</a>
     </div>
   </nav>
 
@@ -1596,6 +1606,29 @@
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 24);
     }, { passive: true });
+
+    /* ═══════════════════════════════════════════
+       PHONE MENU
+       The button only shows at 620px and below.
+    ═══════════════════════════════════════════ */
+    (function initPhoneMenu() {
+      const button = document.querySelector('.nav-menu-btn');
+      const menu = document.getElementById('nav-menu');
+      if (!button || !menu) return;
+
+      function setMenu(open) {
+        button.setAttribute('aria-expanded', String(open));
+        button.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+        menu.hidden = !open;
+        navbar.classList.toggle('menu-open', open);
+      }
+
+      button.addEventListener('click', () => setMenu(menu.hidden));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('click', (e) => { if (!menu.hidden && !navbar.contains(e.target)) setMenu(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); button.focus(); } });
+      matchMedia('(min-width: 621px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+    })();
 
     /* ═══════════════════════════════════════════
        SMOOTH SCROLL

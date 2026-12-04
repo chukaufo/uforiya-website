@@ -355,6 +355,89 @@ a { color: inherit; }
 
 .nav-link-quiet:hover { color: var(--ink); }
 
+/* Phone menu: hidden unless the 620px rule turns it on */
+.nav-menu-btn,
+.nav-menu { display: none; }
+
+.nav-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 4px 0 10px;
+  background: rgba(5, 5, 7, 0.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.nav-menu a {
+  display: block;
+  padding: 15px var(--gutter);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  border-top: 1px solid var(--line);
+}
+
+.nav-menu a:first-child { border-top: 0; }
+.nav-menu a:hover { background: rgba(255, 255, 255, 0.04); }
+
+/* Up to 620px the three links do not fit beside Open app, so they move
+   into the menu. Laptops and desktops keep the links in the bar. */
+@media (max-width: 620px) {
+  .nav-link-quiet { display: none; }
+  .nav-inner { padding-inline: var(--gutter); }
+  .nav-actions { gap: 10px; }
+
+  .nav-menu-btn {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 4px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .nav-menu-btn:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.28); }
+
+  .nav-menu-btn span {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    border-radius: 1px;
+    background: var(--ink);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  /* Open: the three lines fold into an X */
+  .nav-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+  .nav-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+  .nav-menu:not([hidden]) { display: block; }
+
+  .navbar.menu-open {
+    background: rgba(5, 5, 7, 0.96);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+/* The smallest phones: a slightly smaller wordmark and button so the bar fits */
+@media (max-width: 360px) {
+  .nav-brand .wm-orbit { height: 15px; }
+  .btn-open-app { padding: 9px 12px; }
+}
+
 .btn-open-app {
   display: inline-flex;
   align-items: center;
