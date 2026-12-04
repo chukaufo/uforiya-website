@@ -2181,6 +2181,8 @@ a { color: inherit; }
 
   .hero { padding-top: calc(var(--nav-h) + 52px); }
   .hero-title { font-size: min(36px, calc((100vw - 40px) / var(--hero-fit-phone))); }
+  /* Homepage: one phrase per line, sized to the widest line ("Invite collaborators.") */
+  .hero-title-lines { font-size: min(48px, calc((100vw - 40px) / var(--hero-fit))); white-space: nowrap; }
   .hero-shot { margin-top: 52px; }
   .hero-shot-home { margin-bottom: 64px; }
   .scan-band { margin-top: 64px; padding-block: 32px; }
