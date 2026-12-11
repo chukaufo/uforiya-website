@@ -1955,6 +1955,20 @@ a { color: inherit; }
   color: var(--ink-3);
 }
 
+.footer-distro {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.footer-distro a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-distro a:hover { color: var(--purple); }
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -2512,7 +2526,7 @@ a { color: inherit; }
 
 /* ═══════════════════════════════════════════════
    SAMPLE ORGANIZER CALLOUT (landing hero)
-   Sits directly under the BETA readout. Kept small on purpose so it
+   Sits directly under the status readout. Kept small on purpose so it
    points people to the app without competing with the headline.
 ═══════════════════════════════════════════════ */
 
