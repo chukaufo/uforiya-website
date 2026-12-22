@@ -657,10 +657,13 @@ a { color: inherit; }
 /* Homepage subline: one sentence per line, so the box is wide enough
    for the longer second sentence */
 .hero-sub-split { max-width: 720px; }
+.hero-sub-split .and-sign { display: none; }
 
 /* Phones: scale the text so the first hero line stays on one line */
 @media (max-width: 480px) {
-  .hero-sub-split { font-size: clamp(13px, 3.7vw, 17px); }
+  .hero-sub-split { font-size: clamp(13px, 3.5vw, 17px); }
+  .hero-sub-split .and-word { display: none; }
+  .hero-sub-split .and-sign { display: inline; }
 }
 
 .hero-note {
