@@ -534,7 +534,7 @@
           <i class="ph-bold ph-file-audio rule-card-icon"></i>
           <div class="rule-card-body">
             <h4>Size limit</h4>
-            <p><strong>500MB per stem.</strong> Stems count toward the storage of whoever uploaded them, same as anything else, except in a session, where the host pays.</p>
+            <p><strong>500MB per stem.</strong> Stems count toward the track owner's storage, whoever uploaded them. In a session, that is the host.</p>
           </div>
         </div>
       </div>
@@ -773,7 +773,7 @@
           <i class="ph-bold ph-user-focus rule-card-icon"></i>
           <div class="rule-card-body">
             <h4>Who can delete what</h4>
-            <p>Only the person who uploaded a track can delete it. A project owner who did not upload it can remove it from their project instead, which turns it into a standalone single rather than destroying it. In a session the host can delete any track. Admins cannot. You can delete tracks you uploaded only while you are still a member.</p>
+            <p>Only the person who uploaded a track can delete it. A project owner who did not upload it can remove it from their project instead, which turns it into a standalone single rather than destroying it. In a session, tracks are removed instead and go back to whoever uploaded them. The host can only delete their own uploads and ones left to them. Admins cannot. You can delete tracks you uploaded only while you are still a member.</p>
           </div>
         </div>
         <div class="rule-card">
@@ -890,15 +890,15 @@
         <div class="rule-card">
           <i class="ph-bold ph-upload-simple rule-card-icon"></i>
           <div class="rule-card-body">
-            <h4>Storage follows whoever uploaded the file</h4>
-            <p>Everything you upload counts toward your own storage: the original track, every version and every stem, no matter whose project or track it went to. If you upload a version to a collaborator's track, that file is on your storage, not theirs.</p>
+            <h4>The track owner pays</h4>
+            <p>Everything on a track counts toward its owner's storage: the original, every version and every stem, whoever uploaded it. A new track you add to someone else's project is still yours, so it counts toward you. A version you add to a collaborator's track counts toward them.</p>
           </div>
         </div>
         <div class="rule-card">
           <i class="ph-bold ph-scales rule-card-icon"></i>
           <div class="rule-card-body">
-            <h4>Why it works that way</h4>
-            <p>The person who picks the file is the person who pays for it. It also means nobody can fill up your storage by uploading large files to your project. The one exception is a session you host, where you choose to cover everything uploaded to it.</p>
+            <h4>Owners stay in control</h4>
+            <p>If you own a track, everything on it is yours, so it lives in your storage. You can delete versions other people added at any time. If your storage is full, collaborators can't add anything new to your tracks until you free up space or upgrade.</p>
           </div>
         </div>
         <div class="rule-card">
@@ -925,7 +925,7 @@
       </div>
       <div class="callout callout-purple">
         <i class="ph-bold ph-warning"></i>
-        <p>Once you reach or go over your storage cap, you can't upload anything new, including to someone else's track, until you free up space or upgrade. Everything already uploaded stays exactly where it is.</p>
+        <p>Once you reach or go over your storage cap, you can't upload new tracks, and nobody can add versions or stems to tracks you own, until you free up space or upgrade. Everything already uploaded stays exactly where it is.</p>
       </div>
       <div class="callout callout-info">
         <i class="ph-bold ph-info"></i>
@@ -943,14 +943,14 @@
         <h2 class="section-title">Sessions</h2>
       </div>
       <div class="prose">
-        <p>A session is a shared space for studio days and camps, where everyone uploads into one place. <strong>Free</strong> accounts can host up to 5 at a time and <strong>Pro</strong> has no limit. Joining is free for everyone. Whoever creates it is the <strong>host</strong>.</p>
+        <p>A session is a shared space for studio sessions and camps, where everyone uploads into one place. <strong>Free</strong> accounts can create 5, and deleting one doesn't give it back. <strong>Pro</strong> has no limit. Joining is free for everyone, and a session you get because your uploads were handed back to you never counts. Whoever creates it is the <strong>host</strong>.</p>
       </div>
       <div class="rule-cards">
         <div class="rule-card">
           <i class="ph-bold ph-crown rule-card-icon"></i>
           <div class="rule-card-body">
-            <h4>The host owns everything in it</h4>
-            <p>Every track uploaded to a session is owned by the host, whoever uploaded it. The person who uploaded it stays credited as its creator.</p>
+            <h4>The host runs everything in it</h4>
+            <p>Every track uploaded to a session is held by the host, whoever uploaded it. The person who uploaded it stays credited as its creator. The host can delete their own uploads and ones left to them for good. Anyone else's they can only remove, which sends it back to whoever uploaded it.</p>
           </div>
         </div>
         <div class="rule-card">
@@ -968,6 +968,13 @@
           </div>
         </div>
         <div class="rule-card">
+          <i class="ph-bold ph-trash rule-card-icon"></i>
+          <div class="rule-card-body">
+            <h4>If the session is deleted</h4>
+            <p>When a host deletes a session, or their account, everyone else gets their own new session with the tracks, videos and photos they uploaded. Versions, stems, comments and credits come with them. The host's own uploads are deleted.</p>
+          </div>
+        </div>
+        <div class="rule-card">
           <i class="ph-bold ph-shield-star rule-card-icon"></i>
           <div class="rule-card-body">
             <h4>Admins</h4>
@@ -977,15 +984,15 @@
         <div class="rule-card">
           <i class="ph-bold ph-users-three rule-card-icon"></i>
           <div class="rule-card-body">
-            <h4>Roles can change at any time</h4>
-            <p>The host can change anyone's role, or remove them from the session, whenever they want.</p>
+            <h4>Leaving or being removed</h4>
+            <p>The host can change anyone's role, or remove them, whenever they want. When you leave or are removed, you choose what happens to your uploads: take them with you into your own session, delete them for everyone, or leave them with the host for good. Until you choose, they stay in the session and the host can't delete them.</p>
           </div>
         </div>
         <div class="rule-card">
           <i class="ph-bold ph-music-notes rule-card-icon"></i>
           <div class="rule-card-body">
             <h4>Your own uploads</h4>
-            <p>While you are a member, you can upload new versions of the tracks you created, and delete them. If you are moved to listener, your tracks become read only. If you are removed from the session, you lose access to them, including the ability to delete them.</p>
+            <p>What you upload stays yours to take back. While you are a member, you can add new versions to your tracks, or remove a track from the session: it moves to your library as its own project, with every version, stem, comment and credit, and counts toward your storage. If you are moved to listener, your tracks become read only.</p>
           </div>
         </div>
         <div class="rule-card">
@@ -1026,7 +1033,7 @@
       </div>
       <div class="callout callout-purple">
         <i class="ph-bold ph-warning"></i>
-        <p>Uploading to a session puts the track in the host's hands. You stay credited as its creator, but the host decides who can reach it, whether it can be downloaded and whether it is kept.</p>
+        <p>Uploading to a session puts the track in the host's hands. You stay credited as its creator, and you can take it back until you leave it to the host for good. While it is there, the host decides who can reach it and whether it can be downloaded.</p>
       </div>
     </section>
 
