@@ -2905,6 +2905,17 @@ a { color: inherit; }
 }
 
 /* ═══════════════════════════════════════════════
+   PACKS: wide shot, then four cards in a row
+═══════════════════════════════════════════════ */
+.packs-shot { margin-bottom: 24px; }
+@media (min-width: 1001px) {
+  .packs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .packs-grid .feature-card { padding: 26px 22px; }
+  .packs-grid .feature-card h3 { font-size: 17px; }
+  .packs-grid .feature-card p { font-size: 15px; }
+}
+
+/* ═══════════════════════════════════════════════
    INSTALL: home screen steps under the phones
 ═══════════════════════════════════════════════ */
 .install {
