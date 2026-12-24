@@ -96,14 +96,14 @@
             "name": "Free",
             "price": "0",
             "priceCurrency": "CAD",
-            "description": "Unlimited tracks (up to 100 new a day), unlimited versions per track, unlimited collaborators, 10GB of storage."
+            "description": "Unlimited tracks (up to 100 new a day), unlimited versions per track, unlimited collaborators, up to 5 hosted sessions, 10GB of storage."
             },
           {
             "@type": "Offer",
             "name": "Pro",
             "price": "15.00",
             "priceCurrency": "CAD",
-            "description": "Private sessions, no daily upload limit, unlimited versions per track, 1TB of storage and daily analytics."           }
+            "description": "Unlimited sessions, no daily upload limit, unlimited versions per track, 1TB of storage and daily analytics."           }
         ]
       },
       {
@@ -163,15 +163,15 @@
             "name": "Is Uforiya free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free plan covers unlimited tracks (up to 100 new a day), unlimited versions per track and unlimited collaborators inside 10GB of storage, with no card needed. Pro adds private sessions, raises storage to 1TB with no daily upload limit, and adds daily, weekly and monthly analytics. Collaboration itself is on every plan, including the free one."
+              "text": "The free plan covers unlimited tracks (up to 100 new a day), unlimited versions per track, unlimited collaborators and up to 5 sessions you host, inside 10GB of storage, with no card needed. Pro lets you host unlimited sessions, raises storage to 1TB with no daily upload limit, and adds daily, weekly and monthly analytics. Collaboration itself is on every plan, including the free one."
             }
           },
           {
             "@type": "Question",
-            "name": "What is a private session?",
+            "name": "What is a session?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A private session is a shared space you host on Pro. Invite people or send a join link with a password, give each person a role, and everything they upload is stored in your storage while they keep the credit as the creator. Lock it when the session wraps and uploads stop, while everyone can still listen and comment."
+              "text": "A session is a shared space you host for a camp or a studio day. Free hosts up to 5 and Pro has no limit. Invite people or send a join link with a password, give each person a role, and everything they upload is stored in your storage while they keep the credit as the creator. Lock it when the session wraps and uploads stop, while everyone can still listen and comment."
             }
           },
           {
@@ -527,18 +527,18 @@
   </section>
 
   <!-- ═══════════════════════════════════════════
-       PRIVATE SESSIONS (PRO)
-       The headline Pro feature. Reuses the features grid and cards.
+       SESSIONS
+       On every plan: Free hosts 5, Pro has no limit. Reuses the features grid and cards.
   ═══════════════════════════════════════════ -->
   <section class="section features" id="private-sessions">
     <span id="privatesessions" class="anchor-alias" aria-hidden="true"></span>
     <span id="sessions" class="anchor-alias" aria-hidden="true"></span>
     <div class="section-inner">
       <div class="section-head section-head-wide">
-        <p class="eyebrow">Pro: private sessions</p>
+        <p class="eyebrow">Sessions</p>
         <h2 class="section-title">Run the whole session in one place</h2>
         <p class="section-sub">
-          Host a private session for your recording and studio sessions. Only the people you
+          Host a session for your camps, cook-ups and studio days. Only the people you
           invite get in, everyone uploads to the same space, and you decide who can do what.
         </p>
       </div>
@@ -546,11 +546,11 @@
       <div class="ps-layout">
       <figure class="showcase-item ps-shot">
         <div class="showcase-frame">
-          <img src="images/PrivateSessions.png?v=2" width="2880" height="1800" alt="The Uforiya join page for the Camp 12 private session, asking for a password" loading="lazy" />
+          <img src="images/PrivateSessions.png?v=2" width="2880" height="1800" alt="The Uforiya join page for the Camp 12 session, asking for a password" loading="lazy" />
         </div>
         <figcaption>
           <span class="shot-title">Main One Camp 12</span>
-          <span class="shot-desc">Main One Studios ran their 12th music recording camp in a private session.</span>
+          <span class="shot-desc">Main One Studios ran their 12th music recording camp in a Uforiya session.</span>
         </figcaption>
       </figure>
 
@@ -571,7 +571,7 @@
         <article class="feature-card">
           <i class="ph-bold ph-hard-drives feature-icon" aria-hidden="true"></i>
           <h3>Their uploads, your storage</h3>
-          <p>Members upload music, stems and video. It all counts toward the host's 1TB of storage, not theirs, and they keep the credit as the creator.</p>
+          <p>Members upload music, stems and video. It all counts toward the host's storage, not theirs, and they keep the credit as the creator.</p>
         </article>
 
         <article class="feature-card">
@@ -591,7 +591,7 @@
         <figcaption class="features-grid ps-camp">
           <article class="feature-card">
             <div class="ps-camp-head"><img class="ps-camp-logo" src="images/m1logo-240.png" alt="Main One Studios" width="240" height="174" loading="lazy" /><h3>Main One Camp 12</h3></div>
-            <p>During their 12th recording camp, Main One Studios used a private session to keep the music from every room in one place.</p>
+            <p>During their 12th recording camp, Main One Studios used a Uforiya session to keep the music from every room in one place.</p>
             <ul class="ps-camp-list">
               <li>
                 <i class="ph-bold ph-link" aria-hidden="true"></i>
@@ -614,7 +614,7 @@
       </figure>
 
       <div class="showcase-cta">
-        <a href="#pricing" class="btn-primary">See Pro</a>
+        <a href="https://uforiya.space" class="btn-primary" target="_blank" rel="noopener">Host a session free</a>
       </div>
     </div>
   </section>
@@ -1200,6 +1200,7 @@
             <li>Unlimited tracks</li>
             <li>Up to 100 new tracks a day</li>
             <li>Unlimited versions per track</li>
+            <li>Host up to 5 sessions, join as many as you like</li>
             <li>10GB of storage</li>
             <li>Unlimited collaborators</li>
             <li>Audio tools</li>
@@ -1216,10 +1217,10 @@
             <span class="price-amount" data-monthly="$15" data-yearly="$11.25">$15</span>
           </div>
           <p class="plan-period" data-monthly="per month CAD" data-yearly="per month CAD, $134.99 billed yearly">per month CAD</p>
-          <p class="plan-desc">For artists and studios running private sessions and keeping every stem, not just bounces.</p>
+          <p class="plan-desc">For artists and studios who run a lot of sessions and keep every stem, not just bounces.</p>
           <p style="margin:0 0 12px;font-size:14px;font-weight:600;color:#fff;">Everything in Free, plus:</p>
           <ul class="plan-features">
-            <li><strong>Private sessions.</strong> Keep your recording and studio sessions organized in one place, closed to anyone you didn&#39;t invite. Everyone uploads to your storage and keeps their credit.</li>
+            <li><strong>Unlimited sessions.</strong> Host one for every camp, client and studio day. Everyone uploads to your storage and keeps their credit.</li>
             <li>No daily upload limit</li>
             <li>1TB of storage</li>
             <li>Higher daily tool limit</li>
@@ -1293,14 +1294,14 @@
         <details class="faq-item">
           <summary><span>Is Uforiya free?</span></summary>
           <div class="faq-answer">
-            <p>The free plan covers unlimited tracks (up to 100 new a day), unlimited versions per track and unlimited collaborators inside 10GB of storage, with no card needed. Pro adds private sessions, raises storage to 1TB with no daily upload limit, and adds daily, weekly and monthly analytics. Collaboration itself is on every plan, including the free one.</p>          
+            <p>The free plan covers unlimited tracks (up to 100 new a day), unlimited versions per track, unlimited collaborators and up to 5 sessions you host, inside 10GB of storage, with no card needed. Pro lets you host unlimited sessions, raises storage to 1TB with no daily upload limit, and adds daily, weekly and monthly analytics. Collaboration itself is on every plan, including the free one.</p>          
           </div>
         </details>
 
         <details class="faq-item">
-          <summary><span>What is a private session?</span></summary>
+          <summary><span>What is a session?</span></summary>
           <div class="faq-answer">
-            <p>A private session is a shared space you host on Pro. Invite people or send a join link with a password, give each person a role, and everything they upload is stored in your storage while they keep the credit as the creator. Lock it when the session wraps and uploads stop, while everyone can still listen and comment.</p>
+            <p>A session is a shared space you host for a camp or a studio day. Free hosts up to 5 and Pro has no limit. Invite people or send a join link with a password, give each person a role, and everything they upload is stored in your storage while they keep the credit as the creator. Lock it when the session wraps and uploads stop, while everyone can still listen and comment.</p>
           </div>
         </details>
 
