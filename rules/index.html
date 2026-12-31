@@ -21,8 +21,7 @@
   <link rel="apple-touch-icon" href="../images/ufo-faveicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syncopate:wght@700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
 
   <style>
@@ -179,6 +178,8 @@
     .g-link { color: var(--purple-light); text-underline-offset: 3px; }
     .g-link:hover { color: var(--text-primary); }
   </style>
+  <link rel="stylesheet" href="../pages.css?v=1" />
+  <link rel="stylesheet" href="../footer.css?v=1" />
 </head>
 <body>
 
@@ -215,10 +216,11 @@
           </svg>
         </span>
       </a>
-      <a href="/" class="nav-back">
-        <i class="ph-bold ph-arrow-left"></i>
-        Back to home
-      </a>
+      <div class="nav-actions">
+        <a href="/sample-organizer/" class="nav-link-quiet">Sample Organizer</a>
+        <a href="https://uforiya.space/login" class="nav-link-quiet" target="_blank" rel="noopener">Log in</a>
+        <a href="https://uforiya.space/signup" class="btn-open-app" target="_blank" rel="noopener">Get started</a>
+      </div>
     </div>
   </nav>
 
@@ -1322,21 +1324,44 @@
 
   </div>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <img src="../images/ufologo.png" alt="Uforiya" class="footer-logo" />
-        <span>Uforiya</span>
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <a href="/"><img src="/images/ufo-faveicon.png" alt="" width="28" height="28" />Uforiya</a>
+        <p>Collaboration space for your cook ups and sessions.</p>
       </div>
-      <div class="footer-links">
-        <a href="/">Home</a>
-        <a href="/guide/">Guide</a>
-        <a href="https://uforiya.space" target="_blank" rel="noopener">Open App</a>
-        <a href="mailto:hello@uforiya.com">Contact</a>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Service</a>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <p class="foot-h">Product</p>
+          <a href="https://uforiya.space/login" target="_blank" rel="noopener">Log in</a>
+          <a href="/sample-organizer/">Sample Organizer</a>
+          <a href="https://uforiya.space/tools" target="_blank" rel="noopener">Audio tools (beta)</a>
+          <a href="https://distribution.uforiya.com" target="_blank" rel="noopener">Distribution</a>
+        </div>
+        <div>
+          <p class="foot-h">Help</p>
+          <a href="/guide/">Guide</a>
+          <a href="/rules/">Rules &amp; Manual</a>
+          <a href="/#faq">FAQ</a>
+          <a href="mailto:support@uforiya.com">Support</a>
+          <a href="mailto:hello@uforiya.com">Contact</a>
+        </div>
+        <div>
+          <p class="foot-h">Social</p>
+          <a href="https://instagram.com/uforiyaspace" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://twitter.com/uforiyaspace" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://www.youtube.com/@UforiyaSpace" target="_blank" rel="noopener">YouTube</a>
+        </div>
+        <div>
+          <p class="foot-h">Legal</p>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+        </div>
+      </nav>
+      <div class="foot-end">
+        <p>&copy; 2026 Uforiya. All rights reserved.</p>
+        <p>Uforiya Distribution is coming in 2027. <a href="https://distribution.uforiya.com" target="_blank" rel="noopener">Visit the site</a> to learn more.</p>
       </div>
-      <p class="footer-copy">&copy; 2026 Uforiya. All rights reserved.</p>
     </div>
   </footer>
   <script src="../manual-search.js?v=1"></script>

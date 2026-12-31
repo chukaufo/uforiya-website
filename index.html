@@ -43,7 +43,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
 
   <link rel="stylesheet" href="style.css?v=33" />
-  <link rel="stylesheet" href="home.css?v=4" />
+  <link rel="stylesheet" href="home.css?v=5" />
   <!-- ═══════════════════════════════════════════
        STRUCTURED DATA
        The FAQ entries below mirror the visible FAQ section word for word.
@@ -171,6 +171,7 @@
     @media (prefers-reduced-motion: reduce) { .wm-moon { display: none; } }
   </style>
   <script>addEventListener('load', function () { document.documentElement.classList.add('wm-ready'); });</script>
+  <link rel="stylesheet" href="footer.css?v=1" />
 </head>
 <body class="has-signal">
 
@@ -255,19 +256,14 @@
       <div class="phone dev-session"><img src="images/session-phone-web.webp" alt="The same session open on a phone with its track list and player" width="1000" height="2164" loading="eager" /></div>
     </div>
 
-    <a href="#camp" class="hero-proof" aria-label="Used by Main One Studios at their 12th recording camp. Watch the recap">
-        <span class="hero-proof-logo">
-          <img src="images/m1logo-240.png" alt="" width="240" height="174" />
+    <a href="#camp" class="studio-proof" aria-label="Used by Main One Studios at their 12th recording camp. Watch the recap">
+        <img class="studio-proof-logo" src="images/m1logo-240.png" alt="" width="240" height="174" />
+        <span class="studio-proof-text">
+          <span class="studio-proof-title">Used by Main One Studios</span>
+          <span class="studio-proof-sub">Their 12th recording camp</span>
         </span>
-        <span class="hero-proof-text">
-          <span class="hero-proof-title">Used by Main One Studios</span>
-          <span class="hero-proof-sub">Their 12th recording camp</span>
-        </span>
-        <span class="hero-proof-thumb">
-          <img src="https://i.ytimg.com/vi/5dsVKbbGlvg/mqdefault.jpg" alt="" width="320" height="180" /><span class="hero-proof-play" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" /></svg>
-          </span>
-          
+        <span class="studio-proof-play" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" /></svg>
         </span>
       </a>
     
@@ -493,36 +489,44 @@
       <a href="https://uforiya.space/signup" class="btn-primary btn-large" target="_blank" rel="noopener">Get started</a>
     </div>
   </section>
-<footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-top">
-        <a href="/" class="footer-brand">
-          <img src="images/ufologo.png" alt="Uforiya" class="footer-logo" />
-          <span>Uforiya</span>
-        </a>
-        <p class="footer-tagline">Collaboration space for your cook ups and sessions.</p>
+<footer class="foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <a href="/"><img src="/images/ufo-faveicon.png" alt="" width="28" height="28" />Uforiya</a>
+        <p>Collaboration space for your cook ups and sessions.</p>
       </div>
-
-      <nav class="footer-links" aria-label="Footer">
-        <a href="https://uforiya.space/login" target="_blank" rel="noopener">Log in</a>
-        <a href="https://uforiya.space/tools" target="_blank" rel="noopener">Audio tools (beta)</a>
-        <a href="/sample-organizer/">Sample Organizer</a>
-        <a href="https://distribution.uforiya.com" target="_blank" rel="noopener">Distribution</a>
-        <a href="#faq">FAQ</a>
-        <a href="mailto:support@uforiya.com">Support</a>
-        <a href="mailto:hello@uforiya.com">Contact</a>
-        <a href="https://instagram.com/uforiyaspace" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://twitter.com/uforiyaspace" target="_blank" rel="noopener">Twitter</a>
-        <a href="https://www.youtube.com/@UforiyaSpace" target="_blank" rel="noopener">YouTube</a>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Service</a>
-        <a href="/guide/">Guide</a>
-        <a href="/rules/">Rules &amp; Manual</a>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <p class="foot-h">Product</p>
+          <a href="https://uforiya.space/login" target="_blank" rel="noopener">Log in</a>
+          <a href="/sample-organizer/">Sample Organizer</a>
+          <a href="https://uforiya.space/tools" target="_blank" rel="noopener">Audio tools (beta)</a>
+          <a href="https://distribution.uforiya.com" target="_blank" rel="noopener">Distribution</a>
+        </div>
+        <div>
+          <p class="foot-h">Help</p>
+          <a href="/guide/">Guide</a>
+          <a href="/rules/">Rules &amp; Manual</a>
+          <a href="/#faq">FAQ</a>
+          <a href="mailto:support@uforiya.com">Support</a>
+          <a href="mailto:hello@uforiya.com">Contact</a>
+        </div>
+        <div>
+          <p class="foot-h">Social</p>
+          <a href="https://instagram.com/uforiyaspace" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://twitter.com/uforiyaspace" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://www.youtube.com/@UforiyaSpace" target="_blank" rel="noopener">YouTube</a>
+        </div>
+        <div>
+          <p class="foot-h">Legal</p>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+        </div>
       </nav>
-
-      <p class="footer-distro">Uforiya Distribution is coming in 2027. <a href="https://distribution.uforiya.com" target="_blank" rel="noopener">Visit the site</a> to learn more.</p>
-
-      <p class="footer-copy">&copy; 2026 Uforiya. All rights reserved.</p>
+      <div class="foot-end">
+        <p>&copy; 2026 Uforiya. All rights reserved.</p>
+        <p>Uforiya Distribution is coming in 2027. <a href="https://distribution.uforiya.com" target="_blank" rel="noopener">Visit the site</a> to learn more.</p>
+      </div>
     </div>
   </footer>
 <script src="stars.js?v=5"></script>

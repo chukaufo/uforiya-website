@@ -1,0 +1,33 @@
+/* Guide, Rules, Terms and Privacy: the homepage's fonts and colours.
+   Plain background on purpose, so long text stays easy to read. */
+:root {
+  --font-heading: 'Syne', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --cyan: #9b7ff7;
+  --border-cyan: rgba(155, 127, 247, 0.28);
+}
+.page-label { font: 700 11px/1.4 'Syncopate', system-ui, sans-serif; letter-spacing: 0.12em; }
+.page-title, .legal-page h1 { font-size: clamp(27px, 4.4vw, 46px); line-height: 1.12; letter-spacing: -0.01em; }
+.section-title { font-size: clamp(20px, 2.6vw, 28px); line-height: 1.2; }
+.legal-page h2 { font-weight: 700; line-height: 1.3; }
+.toc-num, .section-num { background: rgba(123, 95, 245, 0.12); }
+.callout-info { background: rgba(123, 95, 245, 0.07); }
+/* Editor keeps its own colour, so it doesn't look like Owner */
+.badge-editor { color: #00f0ff; background: rgba(0, 240, 255, 0.06); border-color: rgba(0, 240, 255, 0.2); }
+
+.nav-actions { margin-left: auto; display: flex; align-items: center; gap: 24px; }
+.nav-link-quiet { font-size: 14px; color: #c3c8d4; text-decoration: none; white-space: nowrap; transition: color 0.15s ease; }
+.nav-link-quiet:hover { color: #fff; }
+.btn-open-app { padding: 9px 18px; border: 1px solid transparent; border-radius: 9px; background: #7b5ff5; color: #fff; font: 500 14px/1.2 'DM Sans', system-ui, sans-serif; text-decoration: none; white-space: nowrap; transition: background-color 0.15s ease; }
+.btn-open-app:hover { background: #8a70f6; }
+@media (max-width: 620px) {
+  .nav-inner { padding: 0 20px; }
+  .nav-actions { gap: 16px; }
+  .nav-link-quiet[href^="/"] { display: none; }
+}
+@media (max-width: 360px) {
+  .nav-wordmark.wm-orbit { height: 15px; }
+  .nav-actions { gap: 12px; }
+  .btn-open-app { padding: 9px 12px; }
+}

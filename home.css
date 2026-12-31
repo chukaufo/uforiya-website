@@ -11,7 +11,23 @@
 .phone img { border-radius: 31px; }
 .dev-join { position: absolute; right: 0; bottom: 0; width: 23%; }
 .dev-session { display: none; }
-.hero .hero-proof { margin: 44px auto 24px; }
+/* Main One credit under the hero: no box, straight on the stars */
+.studio-proof { display: flex; align-items: center; gap: 26px; width: fit-content; max-width: 100%; margin: 52px auto 28px; text-align: left; text-decoration: none; }
+.studio-proof-logo { width: auto; height: 64px; flex-shrink: 0; filter: brightness(0) invert(1); }
+.studio-proof-text { padding-left: 26px; border-left: 1px solid rgba(255, 255, 255, 0.18); }
+.studio-proof-title { display: block; font: 700 20px/1.2 var(--f-display); color: var(--ink); white-space: nowrap; }
+.studio-proof-sub { display: block; margin-top: 5px; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+.studio-proof-play { display: grid; place-items: center; flex-shrink: 0; width: 46px; height: 46px; border: 1px solid rgba(155, 127, 247, 0.6); border-radius: 50%; background: rgba(123, 95, 245, 0.22); transition: background-color 0.2s ease; }
+.studio-proof-play svg { width: 20px; height: 20px; margin-left: 2px; fill: #fff; }
+.studio-proof:hover .studio-proof-play { background: var(--purple); }
+@media (max-width: 620px) {
+  .studio-proof { gap: 10px; margin: 36px auto 16px; }
+  .studio-proof-logo { height: 34px; }
+  .studio-proof-text { padding-left: 10px; }
+  .studio-proof-title { font-size: clamp(12px, 3.7vw, 15px); }
+  .studio-proof-sub { margin-top: 3px; font-size: 13px; }
+  .studio-proof-play { width: 40px; height: 40px; }
+}
 
 .steps { max-width: none; border: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; counter-reset: s; }
 .steps li { counter-increment: s; border-top: 1px solid var(--line-accent); padding-top: 22px; }
