@@ -141,6 +141,30 @@
     @media (prefers-reduced-motion: reduce) { .wm-moon { display: none; } }
   </style>
   <script>addEventListener('load', function () { document.documentElement.classList.add('wm-ready'); });</script>
+  <style>
+    /* Search. Stays under the nav while you read. */
+    .ms { position: sticky; top: calc(var(--nav-height) + 12px); z-index: 20; margin-bottom: 24px; }
+    .ms-box { display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 8px 0 18px; background: rgba(12,12,18,0.96); border: 1px solid var(--border-accent); border-radius: var(--radius-md); box-shadow: 0 12px 34px rgba(5,5,7,0.7); }
+    .ms-box:focus-within { border-color: var(--purple-light); }
+    .ms-box svg { flex-shrink: 0; color: var(--purple-light); }
+    .ms-box input { flex: 1; min-width: 0; height: 100%; background: none; border: none; outline: none; color: var(--text-primary); font-family: var(--font-body); font-size: 16px; }
+    .ms-box input::placeholder { color: var(--text-muted); }
+    .ms-box input::-webkit-search-cancel-button { display: none; }
+    .ms-clear { height: 38px; padding: 0 14px; background: none; border: none; border-radius: var(--radius-sm); color: var(--text-secondary); font-family: var(--font-body); font-size: 14px; cursor: pointer; }
+    .ms-clear:hover { color: var(--text-primary); }
+    .ms-panel { position: absolute; top: calc(100% + 8px); left: 0; right: 0; max-height: min(62vh, 520px); overflow-y: auto; overscroll-behavior: contain; padding: 8px; background: #0c0c12; border: 1px solid var(--border-accent); border-radius: var(--radius-md); box-shadow: 0 24px 60px rgba(0,0,0,0.75); }
+    .ms-count { padding: 8px 12px 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--text-muted); }
+    .ms-hit { display: block; padding: 11px 12px; border-radius: var(--radius-sm); text-decoration: none; }
+    .ms-hit:hover, .ms-hit:focus-visible { background: var(--purple-dim); outline: none; }
+    .ms-hit small { display: block; margin-bottom: 3px; font-family: var(--font-mono); font-size: 11px; color: var(--cyan); }
+    .ms-hit b { display: block; font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: var(--text-primary); }
+    .ms-hit span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+    .ms-none { padding: 14px 12px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+    .ms-none a { color: var(--purple-light); }
+    .rules-section mark, .ms mark { background: rgba(155,127,247,0.32); color: inherit; border-radius: 3px; }
+    .ms-here { border-color: var(--purple-light) !important; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
 </head>
 <body>
 
@@ -195,6 +219,15 @@
       </p>
     </header>
 
+    <div class="ms" id="manual-search" role="search" hidden>
+      <div class="ms-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" /></svg>
+        <input id="ms-input" type="search" placeholder="Search the manual" aria-label="Search the manual" aria-controls="ms-panel" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" />
+        <button type="button" class="ms-clear" id="ms-clear" hidden>Clear</button>
+      </div>
+      <div class="ms-panel" id="ms-panel" aria-live="polite" hidden></div>
+    </div>
+
     <nav class="toc" aria-label="Table of contents">
       <div class="toc-title">Contents</div>
       <ul class="toc-list">
@@ -216,7 +249,8 @@
         <li><span class="toc-num">16</span><a href="#subscriptions">Plans &amp; Storage</a></li>
         <li><span class="toc-num">17</span><a href="#sessions">Sessions</a></li>
         <li><span class="toc-num">18</span><a href="#packs">Packs</a></li>
-        <li><span class="toc-num">19</span><a href="#feedback">Feedback &amp; Rule Reviews</a></li>
+        <li><span class="toc-num">19</span><a href="#comments">Comments, Ratings &amp; Photos</a></li>
+        <li><span class="toc-num">20</span><a href="#feedback">Feedback &amp; Rule Reviews</a></li>
       </ul>
     </nav>
 
@@ -249,7 +283,7 @@
           <i class="ph-bold ph-music-note rule-card-icon"></i>
           <div class="rule-card-body">
             <h4>Uploading a track</h4>
-            <p><strong>A title is mandatory.</strong> Everything else is optional. A new track starts with the visibility of the project it goes into, and you can change it after. Supported formats are MP3, WAV, FLAC, AIFF, AAC and M4A, plus MIDI files. You can upload up to 20 files at once, or 100 in a pack. Each becomes its own track with its own title.</p>
+            <p><strong>A title is mandatory.</strong> Everything else is optional. A new track starts with the visibility of the project it goes into, and you can change it after. Supported formats are MP3, WAV, FLAC, AIFF, AAC and M4A, plus MIDI files. Sessions also take video: MP4, MOV, M4V and WebM. Audio can be up to 2000MB a file, MIDI up to 10MB and video up to 15GB. You can upload up to 20 files at once, or 100 in a pack. Each becomes its own track with its own title.</p>
           </div>
         </div>
         <div class="rule-card">
@@ -347,7 +381,7 @@
           </tr>
           <tr>
             <td><span class="role-label">Listener</span><span class="role-badge badge-listener">Listener</span></td>
-            <td>Listen access only. Can stream the tracks in the project, current version only. Cannot upload, edit or manage anything.</td>
+            <td>Can listen to every track in the project, private ones too, current version only. Can comment. Cannot upload, edit or manage anything. Sessions are different. See Section 17.</td>
           </tr>
         </tbody>
       </table>
@@ -383,7 +417,7 @@
           </tr>
           <tr>
             <td><span class="role-label">Listener</span><span class="role-badge badge-listener">Listener</span></td>
-            <td>Listen access only. Can stream the current version of the track and see its credits. Cannot upload, edit or manage anything.</td>
+            <td>Can listen to the current version of the track, comment, and see its credits. Cannot upload, edit or manage anything.</td>
           </tr>
         </tbody>
       </table>
@@ -433,10 +467,14 @@
         <span class="credit-role-tag">Artist</span>
         <span class="credit-role-tag">Producer</span>
         <span class="credit-role-tag">Engineer</span>
+        <span class="credit-role-tag">Mixing Engineer</span>
+        <span class="credit-role-tag">Mastering Engineer</span>
         <span class="credit-role-tag">Songwriter</span>
         <span class="credit-role-tag">Composer</span>
         <span class="credit-role-tag">Vocalist</span>
         <span class="credit-role-tag">Featured Artist</span>
+        <span class="credit-role-tag">Videographer</span>
+        <span class="credit-role-tag">A&amp;R</span>
         <span class="credit-role-tag">Other</span>
       </div>
       <div class="callout callout-info">
@@ -483,7 +521,7 @@
           <i class="ph-bold ph-check-circle rule-card-icon"></i>
           <div class="rule-card-body">
             <h4>Who marks the current version</h4>
-            <p>Only the <strong>track owner</strong> can mark a version as current. This ensures nothing is officially changed without the track owner's sign-off, even if editors can upload new files.</p>
+            <p>Only the <strong>track owner</strong> or the <strong>project owner</strong> can mark a version as current. Editors can upload new ones, but nothing changes for listeners until an owner says so. In a session, the host, admins and whoever uploaded the track can.</p>
           </div>
         </div>
         <div class="rule-card">
@@ -498,6 +536,13 @@
           <div class="rule-card-body">
             <h4>Editing a version with the tools</h4>
             <p>Open a version in the audio tools, edit it, then either save the result as a new version or replace that version with it. Replacing is the only way a version's file changes, and the previous file is not kept.</p>
+          </div>
+        </div>
+        <div class="rule-card">
+          <i class="ph-bold ph-note-pencil rule-card-icon"></i>
+          <div class="rule-card-body">
+            <h4>Version notes</h4>
+            <p>Whoever uploaded a version can add a note to it, like what changed in the mix. The owners and other editors can read it. Listeners and people with a link never see it.</p>
           </div>
         </div>
         <div class="rule-card">
@@ -668,21 +713,28 @@
         <h2 class="section-title">Share Links</h2>
       </div>
       <div class="prose">
-        <p>There are two kinds of links. A <strong>public link</strong> is one open link for a public track, project or pack. <strong>Share links</strong> are for tracks and packs you want to keep private: make one for each person or label you send it to, with its own rules. With both, people can listen straight away. <strong>They do not need a Uforiya account.</strong></p>
+        <p>There are two kinds of links. A <strong>public link</strong> is one open link for a public track, project or pack. <strong>Share links</strong> are for projects, packs and tracks you want to keep private: make one for each person or label you send it to, with its own rules. Sessions don't have share links, but tracks in them do. With both, people can listen straight away. <strong>They do not need a Uforiya account.</strong></p>
       </div>
       <div class="rule-cards">
         <div class="rule-card">
           <i class="ph-bold ph-headphones rule-card-icon"></i>
           <div class="rule-card-body">
             <h4>What someone with the link can do</h4>
-            <p>Listen to the current version, and see the title, artwork and artists. They cannot see other versions, stems, lyrics, comments, or anything else in the project. They can only export with a share link that allows it.</p>
+            <p>Listen to the current version, and see the title, artwork and artists. They cannot see other versions, stems, lyrics or comments. A track's link never shows the rest of its project. They can only export with a share link set to Can export.</p>
+          </div>
+        </div>
+        <div class="rule-card">
+          <i class="ph-bold ph-playlist rule-card-icon"></i>
+          <div class="rule-card-body">
+            <h4>What a project or pack link plays</h4>
+            <p>Every track in it, as it is now: private ones, ones other people uploaded, and ones added later. It always plays the current versions.</p>
           </div>
         </div>
         <div class="rule-card">
           <i class="ph-bold ph-sliders rule-card-icon"></i>
           <div class="rule-card-body">
             <h4>What a share link can have</h4>
-            <p>A name, a password, an end date, and switches for one person only, exporting and saving. You can change them later, and it works right away in links you already sent. If you turn a password on, one is made for you, and you can type your own instead.</p>
+            <p>You pick <strong>Can listen</strong> or <strong>Can export</strong>. It can also have a name, a password, an end date, and switches for one person only and saving. You can change them later, and it works right away in links you already sent. If you turn a password on, one is made for you, and you can type your own instead.</p>
           </div>
         </div>
         <div class="rule-card">
@@ -703,21 +755,28 @@
           <i class="ph-bold ph-users rule-card-icon"></i>
           <div class="rule-card-body">
             <h4>Who can make share links</h4>
-            <p>The track or pack owner. In a session, the host and whoever uploaded the track. Editors can make their own for a track if its owner turns that on, which is off by default. The owner sees every link that works and can turn any of them off. If an editor leaves the track, their links stop working.</p>
+            <p>The owner of the project, pack or track. For a track in a session, the host and whoever uploaded it. Editors can make their own for a track if its owner turns that on, which is off by default. The owner sees every link that works and can turn any of them off. If an editor leaves the track, their links stop working.</p>
+          </div>
+        </div>
+        <div class="rule-card">
+          <i class="ph-bold ph-pencil-simple rule-card-icon"></i>
+          <div class="rule-card-body">
+            <h4>Share links are not for editing</h4>
+            <p>Nobody can upload or edit through a share link. To work on something together, invite them in Collaborators, or start a session and send its join link.</p>
           </div>
         </div>
         <div class="rule-card">
           <i class="ph-bold ph-plus-circle rule-card-icon"></i>
           <div class="rule-card-body">
             <h4>Adding it to your library</h4>
-            <p>Someone with a Uforiya account can save what you sent to their own library. They join as a listener, and you are told. If they saved it from a share link, they keep it after the link ends, until you remove them. You choose on each share link whether it can be saved.</p>
+            <p>Someone with a Uforiya account can save what you sent to their own library. They join as a listener, and you are told. If they saved it from a share link, they keep it after the link ends, until you remove them. In a project or pack, that means every track in it, private ones and ones added later too. You choose on each share link whether it can be saved.</p>
           </div>
         </div>
         <div class="rule-card">
           <i class="ph-bold ph-toggle-left rule-card-icon"></i>
           <div class="rule-card-body">
             <h4>Turning a link off and on</h4>
-            <p>Making a track or project private kills its public link immediately. Making it public again brings <strong>the same link</strong> back. Share links are separate: you turn each one off and on yourself, and they keep working while the track or pack is private.</p>
+            <p>Making a track or project private kills its public link immediately. Making it public again brings <strong>the same link</strong> back. Share links are separate: you turn each one off and on yourself, and they keep working while the project, pack or track is private.</p>
           </div>
         </div>
         <div class="rule-card">
@@ -758,14 +817,14 @@
           <i class="ph-bold ph-toggle-right rule-card-icon"></i>
           <div class="rule-card-body">
             <h4>Editors, unless you turn it off</h4>
-            <p>The track owner decides whether editors can export. It is <strong>on by default</strong>. Turn it off in the track's Sharing tab if you want to keep the files to yourself.</p>
+            <p>The track owner decides whether editors can export. It is <strong>on by default</strong>. Turn it off in the track's Sharing tab if you want to keep the files to yourself. Then no project or pack link can export it either. Only the track owner can change this, even in someone else's project.</p>
           </div>
         </div>
         <div class="rule-card">
           <i class="ph-bold ph-prohibit rule-card-icon"></i>
           <div class="rule-card-body">
             <h4>Listeners only stream</h4>
-            <p>Listeners can only stream. The two exceptions are a share link you made that allows exporting, and a pack whose owner lets listeners export.</p>
+            <p>Listeners can only stream, with three exceptions: a share link set to Can export, a project they saved from one, while that link is on and still set to Can export, and a pack whose owner lets listeners export.</p>
           </div>
         </div>
       </div>
@@ -913,6 +972,13 @@
           <div class="rule-card-body">
             <h4>Free to start</h4>
             <p>Creating an account is free. The Free plan gives you unlimited tracks, unlimited versions, 10GB of storage and unlimited collaborators. No credit card required.</p>
+          </div>
+        </div>
+        <div class="rule-card">
+          <i class="ph-bold ph-user-minus rule-card-icon"></i>
+          <div class="rule-card-body">
+            <h4>Deleting your account</h4>
+            <p>Do it in Settings, under Account. Your projects, your tracks and every version on them go with it. Other people's tracks in your projects move to singles they own, and people in your sessions and packs get their uploads back. You are removed from everything you collaborate on, but your credits stay. Changed your mind? Email support@uforiya.com within 30 days.</p>
           </div>
         </div>
         <div class="rule-card">
@@ -1121,7 +1187,7 @@
         <h2 class="section-title">Packs</h2>
       </div>
       <div class="prose">
-        <p>A pack is a project for beats, samples and loops, kept in folders. You can work on one with collaborators, or send it to artists with a share link. Packs are on both plans, with no limit on how many you make.</p>
+        <p>A pack is a project for beats, samples, loops or a catalog, kept in folders. You can work on one with collaborators, or send it to artists with a share link. Packs are on both plans, with no limit on how many you make.</p>
       </div>
       <div class="rule-cards">
         <div class="rule-card">
@@ -1166,10 +1232,61 @@
       </div>
     </section>
 
-    <!-- 19 Feedback -->
+    <!-- 19 Comments, Ratings & Photos -->
+    <section class="rules-section" id="comments">
+      <div class="section-header">
+        <span class="section-num">19</span>
+        <i class="ph-bold ph-chat-circle-dots section-icon"></i>
+        <h2 class="section-title">Comments, Ratings &amp; Photos</h2>
+      </div>
+      <div class="prose">
+        <p>Feedback stays with the music it is about, so nobody has to dig through a chat to find it.</p>
+      </div>
+      <div class="rule-cards">
+        <div class="rule-card">
+          <i class="ph-bold ph-chat-circle rule-card-icon"></i>
+          <div class="rule-card-body">
+            <h4>Who can comment</h4>
+            <p>Anyone who can open a track while logged in to Uforiya, listeners included. Each comment sits at a moment in the song. The page a link opens does not show comments.</p>
+          </div>
+        </div>
+        <div class="rule-card">
+          <i class="ph-bold ph-stack rule-card-icon"></i>
+          <div class="rule-card-body">
+            <h4>Comments belong to a version</h4>
+            <p>A comment stays on the version it was left on, because the timing only fits that one. The track owner or the project owner chooses whether editors see only this version's comments or the ones from all versions. In a session, the host, admins and whoever uploaded the track can choose. Listeners only see the current version's.</p>
+          </div>
+        </div>
+        <div class="rule-card">
+          <i class="ph-bold ph-pencil-simple-line rule-card-icon"></i>
+          <div class="rule-card-body">
+            <h4>Editing and deleting comments</h4>
+            <p>You can edit or delete your own comments, nobody else's.</p>
+          </div>
+        </div>
+        <div class="rule-card">
+          <i class="ph-bold ph-star rule-card-icon"></i>
+          <div class="rule-card-body">
+            <h4>Ratings</h4>
+            <p>You can give a track, and each of its versions, 1 to 5 stars. You only see your own. The owners see how many people rated it and the average. If the track owner is on Pro, they also see who gave what.</p>
+          </div>
+        </div>
+        <div class="rule-card">
+          <i class="ph-bold ph-image rule-card-icon"></i>
+          <div class="rule-card-body">
+            <h4>Photos</h4>
+            <p>Projects, sessions and packs can hold photos: JPG, PNG, WebP or GIF, up to 25MB each. The owner, editors and admins can add and download them. Listeners can look. You can delete photos you added, and the owner can delete any. They count toward the storage of whoever added them, or the host's in a session. People with a link never see them.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- 20 Feedback -->
     <section class="feedback-section" id="feedback">
       <div class="feedback-card">
-        <span class="feedback-label">Section 19: Feedback</span>
+        <span class="feedback-label">Section 20: Feedback</span>
         <h2 class="feedback-title">Think a rule should change?</h2>
         <p class="feedback-body">
           We want Uforiya to work for the people who actually use it. If you believe a rule is unclear, unfair, or does not fit how you work, send us an email and we will review it. <strong>We cannot promise every rule will change, but every request will be read.</strong>
@@ -1207,5 +1324,242 @@
       <p class="footer-copy">&copy; 2026 Uforiya. All rights reserved.</p>
     </div>
   </footer>
+  <script>
+    // Search in the manual. It reads the page itself, so new rules are found
+    // without changing anything here.
+    (function () {
+      var root = document.getElementById('manual-search');
+      var input = document.getElementById('ms-input');
+      var panel = document.getElementById('ms-panel');
+      var clear = document.getElementById('ms-clear');
+      var MOST = 12;
+      // Words people type, and what the manual calls them.
+      var ALSO = {
+        download: ['export'], save: ['library'], collab: ['collaborator'], group: ['pack', 'session'],
+        price: ['$'], cost: ['$'], upgrade: ['pro'], cancel: ['plan', 'account'], subscription: ['plan', 'pro'],
+        camp: ['session'], studio: ['session'], room: ['session'], kit: ['pack'], folder: ['pack'],
+        space: ['storage'], gb: ['storage'], size: ['storage', 'mb'], limit: ['cap', 'up to'],
+        recover: ['deleted'], restore: ['deleted'], undo: ['deleted'], remove: ['delete'], leak: ['new link'],
+        lock: ['private', 'locked'], hide: ['private'], mp4: ['video'], feature: ['invite'], permission: ['role', 'can'],
+        master: ['mastering'], mix: ['version', 'mixing'], bounce: ['version'], bpm: ['tempo'], comment: ['feedback']
+      };
+      var entries = null, marked = [], here = null;
+
+      function text(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+      function plain(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'"); }
+
+      function read() {
+        entries = [];
+        document.querySelectorAll('.rules-section').forEach(function (section) {
+          var name = text(section.querySelector('.section-title'));
+          var where = text(section.querySelector('.section-num')) + ' ' + name;
+          function add(el, title, body) {
+            if (!body) return;
+            entries.push({ el: el, where: where, title: title, body: body, t: plain(title), b: plain(body), s: plain(name) });
+          }
+          section.querySelectorAll('.prose p').forEach(function (el) { add(el, name, text(el)); });
+          section.querySelectorAll('.rule-card').forEach(function (el) { add(el, text(el.querySelector('h4')), text(el.querySelector('p'))); });
+          section.querySelectorAll('tbody tr').forEach(function (el) {
+            var cells = [].slice.call(el.children), first = cells[0].cloneNode(true);
+            var heads = [].slice.call(el.closest('table').querySelectorAll('th')).map(text);
+            first.querySelectorAll('.role-badge').forEach(function (b) { b.remove(); });
+            add(el, text(first), cells.slice(1).map(function (c, i) {
+              return cells.length > 2 ? heads[i + 1] + ': ' + text(c) : text(c);
+            }).join('. '));
+          });
+          section.querySelectorAll('.credit-roles').forEach(function (el) {
+            add(el, 'Credits you can give', [].slice.call(el.children).map(text).join(', '));
+          });
+          section.querySelectorAll('.callout p').forEach(function (el) { add(el.closest('.callout'), name, text(el)); });
+        });
+      }
+
+      // "exports" finds "export", and "invites" finds "invite".
+      function forms(word) {
+        var short = word.length > 4 ? word.replace(/(ing|ies|es|ed|e|s)$/, '') : word;
+        if (short.length < 3) short = word;
+        var also = ALSO[word] || ALSO[word.replace(/s$/, '')] || [];
+        return { own: short === word ? [word] : [word, short], also: also };
+      }
+      function has(where, word) {
+        // From the start of a word, so "pro" isn't found in "improving".
+        var at = where.indexOf(word);
+        while (at >= 0) {
+          if (at === 0 || !/[a-z0-9]/.test(where[at - 1])) return at;
+          at = where.indexOf(word, at + 1);
+        }
+        return -1;
+      }
+      function whole(where, word) { return (' ' + where.replace(/[^a-z0-9$]+/g, ' ') + ' ').indexOf(' ' + word + ' ') >= 0; }
+      function find(query) {
+        var small = { a: 1, an: 1, the: 1, i: 1, my: 1, to: 1, of: 1, is: 1, 'do': 1, does: 1, can: 1, how: 1, what: 1, who: 1, 'in': 1, on: 1, 'for': 1, and: 1, or: 1, it: 1, someone: 1 };
+        var all = plain(query).split(/[^a-z0-9']+/).filter(Boolean);
+        var words = all.filter(function (w) { return !small[w]; });
+        if (!words.length) words = all;
+        var sets = words.map(forms);
+        var hits = [];
+        entries.forEach(function (e, order) {
+          var score = 0;
+          var every = sets.every(function (set) {
+            var best = 0;
+            set.own.forEach(function (w) {
+              if (has(e.t, w) >= 0) best = Math.max(best, whole(e.t, w) ? 14 : 10);
+              else if (has(e.b, w) >= 0) best = Math.max(best, whole(e.b, w) ? 6 : 4);
+              else if (has(e.s, w) >= 0) best = Math.max(best, 2);
+            });
+            if (!best) set.also.forEach(function (w) {
+              if (has(e.t, w) >= 0) best = Math.max(best, 3);
+              else if (has(e.b, w) >= 0) best = Math.max(best, 1);
+            });
+            score += best;
+            return best > 0;
+          });
+          if (every) hits.push({ e: e, score: score, order: order });
+        });
+        hits.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
+        var show = [];
+        sets.forEach(function (s) { show = show.concat(s.own, s.also); });
+        show = show.filter(function (w) { return w.length > 1 || w === '$'; }).sort(function (a, b) { return b.length - a.length; });
+        return { hits: hits, words: show };
+      }
+
+      // Puts the words found in <mark>. Always text, never html.
+      function paint(el, string, words) {
+        var low = plain(string), at = 0;
+        // Only when both are the same length do the places line up.
+        if (low.length !== string.length) { el.textContent = string; return; }
+        while (at < string.length) {
+          var next = -1, word = '';
+          words.forEach(function (w) {
+            var i = has(low.slice(at), w);
+            if (i > 0 && /[a-z0-9]/.test(low[at + i - 1])) i = -1;
+            if (i === 0 && at > 0 && /[a-z0-9]/.test(low[at - 1])) i = -1;
+            if (i >= 0 && (next < 0 || at + i < next)) { next = at + i; word = w; }
+          });
+          if (next < 0) break;
+          // Mark to the end of the word.
+          while (next + word.length < string.length && /[a-z0-9]/.test(low[next + word.length])) word += low[next + word.length];
+          el.appendChild(document.createTextNode(string.slice(at, next)));
+          var mark = document.createElement('mark');
+          mark.textContent = string.slice(next, next + word.length);
+          el.appendChild(mark);
+          at = next + word.length;
+        }
+        el.appendChild(document.createTextNode(string.slice(at)));
+      }
+      function part(entry, words) {
+        var first = -1;
+        words.forEach(function (w) { var i = has(entry.b, w); if (i >= 0 && (first < 0 || i < first)) first = i; });
+        if (entry.body.length <= 170) return entry.body;
+        var from = first > 90 ? entry.body.indexOf(' ', first - 70) + 1 : 0;
+        var to = entry.body.lastIndexOf(' ', from + 165);
+        return (from ? '... ' : '') + entry.body.slice(from, to > from ? to : from + 165) + (to < entry.body.length ? ' ...' : '');
+      }
+
+      function unmark() {
+        marked.forEach(function (m) {
+          var parent = m.parentNode;
+          if (!parent) return;
+          parent.replaceChild(document.createTextNode(m.textContent), m);
+          parent.normalize();
+        });
+        marked = [];
+        if (here) here.classList.remove('ms-here');
+        here = null;
+      }
+      function open(entry, words) {
+        unmark();
+        var walk = document.createTreeWalker(entry.el, NodeFilter.SHOW_TEXT), nodes = [];
+        while (walk.nextNode()) nodes.push(walk.currentNode);
+        nodes.forEach(function (node) {
+          var box = document.createDocumentFragment();
+          paint(box, node.nodeValue, words);
+          var found = box.querySelectorAll('mark');
+          if (!found.length) return;
+          marked = marked.concat([].slice.call(found));
+          node.parentNode.replaceChild(box, node);
+        });
+        here = entry.el;
+        here.classList.add('ms-here');
+        panel.hidden = true;
+        input.blur();
+        var nav = document.querySelector('.navbar').offsetHeight + root.offsetHeight + 36;
+        window.scrollTo({ top: here.getBoundingClientRect().top + window.scrollY - nav });
+      }
+
+      function search() {
+        var query = input.value.trim();
+        clear.hidden = !input.value;
+        panel.textContent = '';
+        if (plain(query).replace(/[^a-z0-9]/g, '').length < 2) { panel.hidden = true; if (!query) unmark(); return; }
+        if (!entries) read();
+        var result = find(query), total = result.hits.length;
+        panel.hidden = false;
+        panel.scrollTop = 0;
+        if (!total) {
+          var none = document.createElement('p');
+          none.className = 'ms-none';
+          none.append('Nothing about "' + query + '" in here. Try another word, or email ');
+          var mail = document.createElement('a');
+          mail.href = 'mailto:support@uforiya.com';
+          mail.textContent = 'support@uforiya.com';
+          none.append(mail, '.');
+          panel.append(none);
+          return;
+        }
+        var count = document.createElement('div');
+        count.className = 'ms-count';
+        count.textContent = total > MOST ? 'BEST ' + MOST + ' OF ' + total : total + (total === 1 ? ' RESULT' : ' RESULTS');
+        panel.append(count);
+        result.hits.slice(0, MOST).forEach(function (hit) {
+          var link = document.createElement('a'), where = document.createElement('small');
+          var title = document.createElement('b'), body = document.createElement('span');
+          link.className = 'ms-hit';
+          link.href = '#' + hit.e.el.closest('.rules-section').id;
+          where.textContent = hit.e.where;
+          paint(title, hit.e.title, result.words);
+          paint(body, part(hit.e, result.words), result.words);
+          link.append(where, title, body);
+          link.addEventListener('click', function (event) {
+            if (event.metaKey || event.ctrlKey) return;
+            event.preventDefault();
+            open(hit.e, result.words);
+          });
+          panel.append(link);
+        });
+      }
+
+      function move(step) {
+        var links = [].slice.call(panel.querySelectorAll('.ms-hit'));
+        if (panel.hidden || !links.length) return;
+        var at = links.indexOf(document.activeElement) + step;
+        if (at < 0) input.focus(); else links[Math.min(at, links.length - 1)].focus();
+      }
+
+      root.hidden = false;
+      input.addEventListener('input', search);
+      input.addEventListener('focus', function () { if (input.value) search(); });
+      input.addEventListener('keydown', function (event) {
+        if (event.key !== 'Enter') return;
+        var first = panel.querySelector('.ms-hit');
+        if (first && !panel.hidden) first.click();
+      });
+      clear.addEventListener('click', function () { input.value = ''; search(); input.focus(); });
+      root.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowDown') { event.preventDefault(); move(1); }
+        if (event.key === 'ArrowUp') { event.preventDefault(); move(-1); }
+        if (event.key === 'Escape') { panel.hidden = true; input.blur(); }
+      });
+      document.addEventListener('pointerdown', function (event) { if (!root.contains(event.target)) panel.hidden = true; });
+      document.addEventListener('keydown', function (event) {
+        if (event.key !== '/' || event.metaKey || event.ctrlKey || /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
+        event.preventDefault();
+        input.focus();
+      });
+      // /rules/?q=exports opens with that search.
+      var asked = new URLSearchParams(location.search).get('q');
+      if (asked) { input.value = asked.slice(0, 80); search(); }
+    })();
+  </script>
 </body>
 </html>
