@@ -18,7 +18,7 @@
 .studio-proof-title { display: block; font: 700 20px/1.2 var(--f-display); color: var(--ink); white-space: nowrap; }
 .studio-proof-sub { display: block; margin-top: 5px; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
 .studio-proof-play { display: grid; place-items: center; flex-shrink: 0; width: 46px; height: 46px; border: 1px solid rgba(155, 127, 247, 0.6); border-radius: 50%; background: rgba(123, 95, 245, 0.22); transition: background-color 0.2s ease; }
-.studio-proof-play svg { width: 20px; height: 20px; margin-left: 2px; fill: #fff; }
+.studio-proof-play svg { width: 20px; height: 20px; margin-left: -2px; fill: #fff; }
 .studio-proof:hover .studio-proof-play { background: var(--purple); }
 @media (max-width: 620px) {
   .studio-proof { gap: 10px; margin: 36px auto 16px; }
