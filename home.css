@@ -72,3 +72,16 @@
   .lib-head, .row-collab { grid-template-columns: 1fr; gap: 24px; }
   .lib-menu { max-width: none; }
 }
+
+/* Slogan: "&" on phones so it stays on one line */
+.slogan .and-sign { display: none; }
+@media (max-width: 620px) {
+  .slogan { font-size: clamp(12px, calc((100vw - 40px) / 24), 18px); white-space: nowrap; }
+  .slogan .and-word { display: none; }
+  .slogan .and-sign { display: inline; }
+  .nav-inner .btn-open-app { opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; }
+  .nav-inner .btn-open-app.past-hero { opacity: 1; visibility: visible; }
+}
+@media (max-width: 350px) {
+  .row-text h3 { font-size: 25px; }
+}

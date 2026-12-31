@@ -43,7 +43,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
 
   <link rel="stylesheet" href="style.css?v=33" />
-  <link rel="stylesheet" href="home.css?v=3" />
+  <link rel="stylesheet" href="home.css?v=4" />
   <!-- ═══════════════════════════════════════════
        STRUCTURED DATA
        The FAQ entries below mirror the visible FAQ section word for word.
@@ -217,7 +217,7 @@
         <a href="/sample-organizer/" class="nav-link-quiet">Sample Organizer</a>
         <a href="https://uforiya.space/tools" class="nav-link-quiet" target="_blank" rel="noopener">Audio tools</a>
         <a href="https://uforiya.space/login" class="nav-link-quiet" target="_blank" rel="noopener">Log in</a>
-        <a href="https://uforiya.space/signup" class="btn-open-app" target="_blank" rel="noopener">Start free</a>
+        <a href="https://uforiya.space/signup" class="btn-open-app" target="_blank" rel="noopener">Get started</a>
         <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -242,9 +242,9 @@
         Your whole session.<br />
         One link.
       </h1>
-      <p class="hero-sub hero-sub-solo">Collaboration space for your cook ups and sessions.</p>
+      <p class="hero-sub hero-sub-solo slogan">Collaboration space for your cook ups <span class="and-word">and</span><span class="and-sign">&amp;</span> sessions.</p>
       <div class="hero-cta">
-        <a href="https://uforiya.space/signup" class="btn-primary" target="_blank" rel="noopener">Start free</a>
+        <a href="https://uforiya.space/signup" class="btn-primary" target="_blank" rel="noopener">Get started</a>
         <a href="#camp" class="btn-ghost">See a session</a>
       </div>
       <p class="hero-note">Free plan, no card needed.</p>
@@ -288,7 +288,7 @@
         <li><h3>Share the link</h3><p>Everyone joins from the same link, on a phone or a laptop.</p></li>
         <li><h3>Everyone uploads</h3><p>Beats, vocals and stems land together, and each person keeps their credit.</p></li>
       </ol>
-      <div class="showcase-cta"><a href="https://uforiya.space/signup" class="btn-primary" target="_blank" rel="noopener">Host a session free</a></div>
+      <div class="showcase-cta"><a href="https://uforiya.space/signup" class="btn-primary" target="_blank" rel="noopener">Host a session</a></div>
     </div>
   </section>
 
@@ -410,7 +410,7 @@
             <li>Audio tools</li>
             <li>Upload stems</li>
           </ul>
-          <a href="https://uforiya.space/signup" class="btn-plan btn-plan-primary" target="_blank" rel="noopener">Start free</a>
+          <a href="https://uforiya.space/signup" class="btn-plan btn-plan-primary" target="_blank" rel="noopener">Get started</a>
         </article>
 
         <!-- Pro -->
@@ -491,7 +491,7 @@
       <img src="images/ufologo.png" alt="" class="cta-logo" aria-hidden="true" />
       <h2>The space for your music and everyone who made it with you.</h2>
       <p>Free to start, open to everyone.</p>
-      <a href="https://uforiya.space/signup" class="btn-primary btn-large" target="_blank" rel="noopener">Start free</a>
+      <a href="https://uforiya.space/signup" class="btn-primary btn-large" target="_blank" rel="noopener">Get started</a>
     </div>
   </section>
 <footer class="footer">
@@ -608,6 +608,13 @@
     }
 
     
+    /* Phones: the bar button shows once the hero button has scrolled away */
+    const heroCta = document.querySelector('.hero-cta .btn-primary');
+    const barCta = document.querySelector('.nav-inner .btn-open-app');
+    new IntersectionObserver(([e]) => {
+      barCta.classList.toggle('past-hero', !e.isIntersecting && e.boundingClientRect.top < 100);
+    }, { rootMargin: '-72px 0px 0px 0px' }).observe(heroCta);
+
     /* Old links to sections that moved off the homepage */
     const moved = { '#tools': 'https://uforiya.space/tools', '#audiotools': 'https://uforiya.space/tools', '#sampleorganizer': '/sample-organizer/' }[location.hash];
     if (moved) location.replace(moved);
