@@ -65,9 +65,6 @@
   .row-text p { font-size: 16px; }
   .row-project .row-shots { padding: 0; }
   .row-project .shot:first-child { width: 100%; }
-  /* Closer crop of the wide shots so they stay readable */
-  .shot:not(.shot-panel) { aspect-ratio: 1; }
-  .shot:not(.shot-panel) img { width: auto; max-width: none; height: 100%; }
   .video-stand { gap: 10px; font-size: 14px; }
   .video-stand img { width: 64px; }
   .play { width: 52px; height: 52px; }
