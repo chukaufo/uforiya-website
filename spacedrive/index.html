@@ -267,11 +267,15 @@ function drawKerr(g,x,y,R,t){
 /* speech bubbles: round and white for Voidyn, sharp and black for Nullar */
 let NV;
 /* ---------- what has been played ---------- */
+function total(){ // best times of the three races, added up
+  const b=['a','b','c'].map(k=>Number(saved('racers.'+k)));if(!b.every(x=>x>0))return'';
+  const t=Math.round(b.reduce((x,y)=>x+y)*10),m=t/600|0;return' Best time '+m+':'+((t-m*600)/10).toFixed(1).padStart(4,'0')+'.';
+}
 let open3=false; // part 3 keeps its villain hidden until it is unlocked
 function progress(){
   const best=saved('best'),won=best||saved('won'),races=saved('racers.c'); // part 1 only ever saves a score on a win
   $('t1').textContent=best?'Drive recovered. Best score '+Number(best).toLocaleString()+'.':'They stole the drive. Get it back.';
-  $('t2').textContent=!won?'Beat Space Monsters to unlock.':races?'You beat the Champion.':'Win the race. Win the drive back.';
+  $('t2').textContent=!won?'Beat Space Monsters to unlock.':races?'Champion beaten.'+total():'Win the race. Win the drive back.';
   $('t3').textContent=!races?'Beat Space Racers to unlock.':saved('mm.3')?'You finished Space Drive. Nothing lost.':'Someone was watching the whole time.';open3=!!races;
   for(const[n,on,u]of[[2,won,'/space-racers/'],[3,races,'/space-mastermind/']]){const p=$('p'+n);p.classList.toggle('off',!on);on?p.setAttribute('href',u):p.removeAttribute('href');
     $('b'+n).innerHTML=on?'Play':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>Locked'}
