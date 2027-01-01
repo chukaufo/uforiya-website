@@ -249,7 +249,7 @@ function drawNullar(c,drive,mood){
   for(const x of[232,424,616]){const y=x===424?700:660;F(`M${x-22} ${y}L${x} ${y+20}L${x+22} ${y}L${x} ${y-12}Z`,L)}
 }
 /* Kerr: a black hole that spins, so its disc is smeared and lopsided */
-function drawKerr(g,x,y,R,t){
+function drawKerr(g,x,y,R,t,ring){
   const q=g.createRadialGradient(x,y,R*.8,x,y,R*3);q.addColorStop(0,'#8dffc677');q.addColorStop(.3,'#1fae6a44');q.addColorStop(.65,'#5a2fc42e');q.addColorStop(1,'#00000000');g.fillStyle=q;g.fillRect(x-R*3,y-R*3,R*6,R*6);
   g.save();g.translate(x,y);g.rotate(-.2);g.scale(1,.86);g.globalCompositeOperation='lighter';
   const f=g.createRadialGradient(0,0,R,0,0,R*2.9);f.addColorStop(0,'#eafff3');f.addColorStop(.16,'#7dffbe');f.addColorStop(.4,'#1fae6a');f.addColorStop(.7,'#5b35d0');f.addColorStop(1,'#2a138000');g.fillStyle=f;
@@ -260,8 +260,9 @@ function drawKerr(g,x,y,R,t){
   g.restore();g.save();g.translate(x,y);g.rotate(-.2);g.globalAlpha=1;g.fillStyle='#010302';g.beginPath();g.arc(0,0,R*1.04,0,TAU);g.fill();
   // brighter on the side spinning toward you
   for(const[w,c,o]of[[.16,'#39ff9a55',.1],[.08,'#a9ffd4',.07],[.035,'#ffffff',.045]]){g.fillStyle=c;g.beginPath();g.arc(0,0,R*(1.04+w*.35),0,TAU);g.arc(R*o,-R*o*.5,R*(1.04-w*.35),0,TAU,true);g.fill()}
-  // the ring at its heart
-  for(const[w,a]of[[.1,.18],[.045,.4],[.016,1]]){g.globalAlpha=a;g.strokeStyle='#7dffbe';g.lineWidth=R*w;g.beginPath();g.ellipse(0,R*.08,R*.42,R*.12,0,0,TAU);g.stroke()}
+  // the ring at its heart, only seen up close, with light racing round it
+  if(ring){const X=R*.42,Y=R*.12;g.lineCap='round';for(let c=0;c<2;c++)for(let i=0;i<14;i++){const e=t*2.6+c*Math.PI-i*.11;g.globalAlpha=(1-i/14)**1.5;g.strokeStyle=i<3?'#ffffff':'#c8ffe2';g.lineWidth=R*(.06-i*.003);g.beginPath();g.ellipse(0,R*.08,X,Y,0,e-.12,e);g.stroke()}}
+  if(ring)for(const[w,a]of[[.1,.18],[.045,.4],[.016,1]]){g.globalAlpha=a;g.strokeStyle='#7dffbe';g.lineWidth=R*w;g.beginPath();g.ellipse(0,R*.08,R*.42,R*.12,0,0,TAU);g.stroke()}
   g.restore();g.globalAlpha=1;
 }
 /* speech bubbles: round and white for Voidyn, sharp and black for Nullar */
