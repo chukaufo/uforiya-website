@@ -42,7 +42,7 @@ a.part:focus-visible,.back:focus-visible{outline:3px solid #6ff2ff;outline-offse
 <main>
   <a class="part" href="/space-monsters/" style="--c:#8b45ec;--t:#c9a8ff"><canvas data-k="0"></canvas><div class="in"><small>Part 1</small><h2>Space Monsters</h2><p id="t1">They stole the drive. Get it back.</p><span class="btn">Play</span></div></a>
   <a class="part" id="p2" href="/space-racers/" style="--c:#ff7a2b;--t:#ffc08f"><canvas data-k="1"></canvas><div class="in"><small>Part 2</small><h2>Space Racers</h2><p id="t2">Win the race. Win the drive back.</p><span class="btn" id="b2">Play</span></div></a>
-  <div class="part off" style="--c:#1f9f5f;--t:#6dffb0"><canvas data-k="2"></canvas><div class="in"><small>Part 3</small><h2>Space Mastermind</h2><p>Someone was watching the whole time.</p><span class="btn">Coming soon</span></div></div>
+  <a class="part" id="p3" href="/space-mastermind/" style="--c:#1f9f5f;--t:#6dffb0"><canvas data-k="2"></canvas><div class="in"><small>Part 3</small><h2>Space Mastermind</h2><p id="t3">Someone was watching the whole time.</p><span class="btn" id="b3">Play</span></div></a>
 </main>
 <a class="back" href="/">Back to Uforiya</a>
 <script>
@@ -205,13 +205,76 @@ function monster(x,y,r,t,k,white){ // k: 0 one-eyed, 1 finned, 2 the thief
   g.fillStyle='#fff';for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(i*10-5,15);g.lineTo(i*10+5,15);g.lineTo(i*10,24);g.fill()}
   g.restore();
 }
+function drawNullar(c,drive,mood){
+  const G='#35c978',Gd='#1d8a50',D='#04140c',L='#39ff9a',K='#0c1512';
+  const F=(p,f,s,w=12)=>{const q=new Path2D(p);if(f){c.fillStyle=f;c.fill(q)}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke(q)}return q};
+  const both=f=>{for(const m of[1,-1]){c.save();c.translate(424,0);c.scale(m,1);f(m);c.restore()}};
+  c.lineCap=c.lineJoin='round';
+  const dome=new Path2D('M194 486L206 318L292 168L424 98L556 168L642 318L654 486C600 552 248 552 194 486Z');
+  // blade hull
+  c.save();const out=new Path2D('M-99 -99H999V999H-99Z');out.addPath(dome);c.clip(out,'evenodd');
+  F('M10 436L128 484L720 484L838 436L800 560L612 610L424 668L236 610L48 560Z',K,L);
+  F('M194 486C248 560 600 560 654 486L690 500C610 596 238 596 158 500Z','#1b2b24');
+  c.strokeStyle='#1f6b45';c.lineWidth=8;for(const[a,b,e,f]of[[150,520,92,560],[268,566,240,606],[424,584,424,650],[580,566,608,606],[698,520,756,560]]){c.beginPath();c.moveTo(a,b);c.lineTo(e,f);c.stroke()}
+  F('M10 436L128 484L720 484L838 436L800 560L612 610L424 668L236 610L48 560Z',0,L);c.restore();
+  // glass
+  const t=c.createLinearGradient(0,98,0,540);t.addColorStop(0,'#39ff9a26');t.addColorStop(.5,'#02100a66');t.addColorStop(1,'#02100acc');c.fillStyle=t;c.fill(dome);
+  c.save();c.clip(dome);c.fillStyle=D;c.beginPath();c.ellipse(424,520,230,44,0,0,TAU);c.fill();
+  // cloak with a high, sharp collar
+  F('M424 436C360 430 290 446 262 500L236 580H612L586 500C558 446 488 430 424 436Z','#0f2a1e',D,10);
+  both(()=>F('M26 440C60 420 92 372 118 300C146 352 150 420 128 476C92 462 58 452 26 440Z','#17402d',D,10));
+  both(()=>F('M40 434C68 414 94 374 113 330',0,L,5));
+  F('M388 424H460L452 470H396Z',Gd,D,8);
+  // head: longer and colder than Voidyn's
+  F('M334 262C326 132 522 132 514 262C512 338 462 410 424 428C386 410 336 338 334 262Z',G,D,11);
+  c.save();c.clip(new Path2D('M334 262C326 132 522 132 514 262C512 338 462 410 424 428C386 410 336 338 334 262Z'));
+  c.fillStyle='#1d8a5088';c.beginPath();c.moveTo(540,120);c.bezierCurveTo(470,200,500,330,424,440);c.lineTo(560,440);c.fill();
+  c.strokeStyle='#1d8a50';c.lineWidth=6;for(const[a,b,x,y]of mood?[[404,234,444,234],[412,218,436,218]]:[[404,222,414,244],[444,222,434,244]]){c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke()}
+  // scar: the one thing he brought from his own universe
+  c.strokeStyle='#bfffd9';c.lineWidth=5;c.beginPath();c.moveTo(478,236);c.lineTo(466,262);c.lineTo(478,284);c.lineTo(464,346);c.stroke();c.restore();
+  // narrow glowing eyes under a hard brow
+  both(()=>{if(mood){ // brows lifted in the middle, eyes wide and looking up at the one who caught him
+      F('M12 300C18 262 62 262 86 314C66 344 20 342 12 300Z','#f1ffd0',D,7);c.fillStyle=D;c.beginPath();c.ellipse(43,300,13,17,0,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(48,292,5.5,0,TAU);c.arc(38,308,2.6,0,TAU);c.fill();
+      F(mood==='soft'?'M16 258C36 248 62 252 82 266':'M14 250C34 252 62 266 84 288',0,D,11)}
+    else{F('M10 318C30 288 62 272 90 262C86 302 50 334 10 318Z','#e9ff6b',D,7);F('M8 296L90 246',0,D,13);c.fillStyle=D;c.beginPath();c.ellipse(49,300,5,15,.5,0,TAU);c.fill()}});
+  c.fillStyle=D;c.beginPath();c.arc(417,366,3,0,TAU);c.arc(431,366,3,0,TAU);c.fill();
+  F(mood==='soft'?'M407 387C416 398 432 398 441 387':mood==='sad'?'M410 394C416 388 422 393 427 390C432 387 436 390 439 394':'M402 386C416 394 434 394 448 380',0,D,6);
+  // hands
+  if(drive){c.save();c.translate(424,494);c.rotate(.1);drawDrive(c,98);c.restore();both(()=>{for(let i=0;i<4;i++)F(`M${84-i*2} ${462+i*17}L${40+i*2} ${470+i*15}`,0,D,17);for(let i=0;i<4;i++)F(`M${84-i*2} ${462+i*17}L${42+i*2} ${470+i*15}`,0,G,10)})}
+  else if(mood)both(()=>{F('M76 560C70 520 84 500 104 486',0,D,40);F('M76 560C70 520 84 500 104 486',0,G,26);for(const[w,k]of[[19,D],[10,G]])for(let i=0;i<4;i++)F(`M${94+i*9} 494L${86+i*13} ${452+Math.abs(i-1.4)*7}`,0,k,w)}); // hands up against the glass
+  else both(()=>{for(const[w,k]of[[18,D],[10,G]])for(let i=0;i<4;i++)F(`M${70+i*3} ${538-i*4}C${54+i*6} ${506-i*3} ${24+i*9} ${492-i*2} ${3+i*6} ${466+i*12}`,0,k,w)});
+  c.restore();
+  c.strokeStyle=L;c.lineWidth=12;c.stroke(dome);c.lineWidth=5;c.globalAlpha=.5;F('M292 168L306 300L206 318M556 168L542 300L642 318',0,L,4);c.globalAlpha=1;
+  F('M262 232L312 180L298 268L240 320Z','#39ff9a44');
+  for(const x of[232,424,616]){const y=x===424?700:660;F(`M${x-22} ${y}L${x} ${y+20}L${x+22} ${y}L${x} ${y-12}Z`,L)}
+}
+/* Kerr: a black hole that spins, so its disc is smeared and lopsided */
+function drawKerr(g,x,y,R,t){
+  const q=g.createRadialGradient(x,y,R*.8,x,y,R*3);q.addColorStop(0,'#8dffc677');q.addColorStop(.3,'#1fae6a44');q.addColorStop(.65,'#5a2fc42e');q.addColorStop(1,'#00000000');g.fillStyle=q;g.fillRect(x-R*3,y-R*3,R*6,R*6);
+  g.save();g.translate(x,y);g.rotate(-.2);g.scale(1,.86);g.globalCompositeOperation='lighter';
+  const f=g.createRadialGradient(0,0,R,0,0,R*2.9);f.addColorStop(0,'#eafff3');f.addColorStop(.16,'#7dffbe');f.addColorStop(.4,'#1fae6a');f.addColorStop(.7,'#5b35d0');f.addColorStop(1,'#2a138000');g.fillStyle=f;
+  // tapered arms of light, wound the way the hole spins
+  for(let a=0;a<15;a++){const big=a%3===0,wd=big?.34:.13,tw=big?2.7:3.3,len=big?1.85:1.35+(a*7%5)*.12,o=a*TAU/15+t*(big?1:1.35);g.globalAlpha=big?.62:.5;g.beginPath();
+    for(let i=0;i<=40;i++){const u=i/40,r=R*(1+u*len),k=o+u*tw;g[i?'lineTo':'moveTo'](Math.cos(k)*r,Math.sin(k)*r)}
+    for(let i=40;i>=0;i--){const u=i/40,r=R*(1+u*len),k=o+u*tw+wd*(1-u)**.8*(.25+u*1.4);g.lineTo(Math.cos(k)*r,Math.sin(k)*r)}g.fill()}
+  g.restore();g.save();g.translate(x,y);g.rotate(-.2);g.globalAlpha=1;g.fillStyle='#010302';g.beginPath();g.arc(0,0,R*1.04,0,TAU);g.fill();
+  // brighter on the side spinning toward you
+  for(const[w,c,o]of[[.16,'#39ff9a55',.1],[.08,'#a9ffd4',.07],[.035,'#ffffff',.045]]){g.fillStyle=c;g.beginPath();g.arc(0,0,R*(1.04+w*.35),0,TAU);g.arc(R*o,-R*o*.5,R*(1.04-w*.35),0,TAU,true);g.fill()}
+  // the ring at its heart
+  for(const[w,a]of[[.1,.18],[.045,.4],[.016,1]]){g.globalAlpha=a;g.strokeStyle='#7dffbe';g.lineWidth=R*w;g.beginPath();g.ellipse(0,R*.08,R*.42,R*.12,0,0,TAU);g.stroke()}
+  g.restore();g.globalAlpha=1;
+}
+/* speech bubbles: round and white for Voidyn, sharp and black for Nullar */
+let NV;
 /* ---------- what has been played ---------- */
+let open3=false; // part 3 keeps its villain hidden until it is unlocked
 function progress(){
   const best=saved('best'),won=best||saved('won'),races=saved('racers.c'); // part 1 only ever saves a score on a win
   $('t1').textContent=best?'Drive recovered. Best score '+Number(best).toLocaleString()+'.':'They stole the drive. Get it back.';
   $('t2').textContent=!won?'Beat Space Monsters to unlock.':races?'You beat the Champion.':'Win the race. Win the drive back.';
-  $('p2').classList.toggle('off',!won);$('b2').innerHTML=won?'Play':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>Locked';
-  won?$('p2').setAttribute('href','/space-racers/'):$('p2').removeAttribute('href');
+  $('t3').textContent=!races?'Beat Space Racers to unlock.':saved('mm.3')?'You finished Space Drive. Nothing lost.':'Someone was watching the whole time.';open3=!!races;
+  for(const[n,on,u]of[[2,won,'/space-racers/'],[3,races,'/space-mastermind/']]){const p=$('p'+n);p.classList.toggle('off',!on);on?p.setAttribute('href',u):p.removeAttribute('href');
+    $('b'+n).innerHTML=on?'Play':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>Locked'}
 }
 progress();addEventListener('pageshow',progress);
 
@@ -231,6 +294,7 @@ const ART=[(w,h)=>{
   g.drawImage(SKY[3],0,0,w,Math.max(h,w*1.6));const u=Math.min(w/340,h/430),cx=w/2,B=440*u;g.drawImage(PLANET[5],cx-B/2+20*u,h*.25-B/2,B,B);stars(w,h,130);
   for(const[k,x,y,s]of[[1,112,-26,62],[2,-112,-34,62],[0,-62,44,68],[3,66,50,68],[4,0,-16,88]]){const X=cx+x*u,Y=h*.27+y*u+Math.sin(T*2.2+k*1.7)*5;beam(X,Y,s*u,RIV[k]+'cc');gl('white',X,Y,s*.8*u,.2);rival(k,X,Y,s*u,Math.sin(T*1.5+k)*.06)}
 },(w,h)=>{
+  if(open3){const u=Math.min(w/340,h/430),cx=w/2,x=cx+Math.sin(T*.8)*10*u,y=h*.34+Math.sin(T*1.6)*5,z=196*u;g.fillStyle='#04060c';g.fillRect(0,0,w,h);g.globalAlpha=.55;g.drawImage(SKY[1],0,0,w,Math.max(h,w*1.6));g.globalAlpha=1;stars(w,h,9);drawKerr(g,cx,h*.3,92*u,T);NV||=sprite(900,900,c=>{c.scale(900/850,900/850);drawNullar(c,1)});g.save();g.translate(x,y);g.rotate(Math.sin(T*.9)*.04);g.drawImage(NV,-z*.583,-z*.577,z*1.166,z*1.166);g.restore();return}
   g.fillStyle='#020408';g.fillRect(0,0,w,h);const u=Math.min(w/340,h/430),cx=w/2,c=g.createRadialGradient(cx,h*.28,10,cx,h*.28,h*.6);c.addColorStop(0,'#2bff8866');c.addColorStop(.5,'#0f8f4a33');c.addColorStop(1,'#00000000');g.fillStyle=c;g.fillRect(0,0,w,h);stars(w,h,5,.5);
   g.save();g.translate(cx,h*.42);g.scale(u*1.12,u*1.12);g.lineJoin='round';const P=new Path2D('M-62 -52C-62 -142 62 -142 62 -52C62 2 30 40 22 50L26 74C86 82 112 108 118 190V460H-118V190C-112 108 -86 82 -26 74L-22 50C-30 40 -62 2 -62 -52Z');g.fillStyle='#01060a';g.fill(P);g.strokeStyle='#39ff9a';g.lineWidth=4;g.globalAlpha=.75+.25*Math.sin(T*2.2);g.stroke(P);g.globalAlpha=.4;g.lineWidth=5;g.beginPath();g.moveTo(-150,460);g.lineTo(-150,190);g.bezierCurveTo(-158,-235,158,-235,150,190);g.lineTo(150,460);g.stroke();g.restore();
 }];

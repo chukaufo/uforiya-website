@@ -50,7 +50,7 @@ button:hover{background:#e2d4ff}button:focus-visible{outline:3px solid #6ff2ff;o
 #title h1{font-size:clamp(30px,min(9.6vw,7vh),60px);letter-spacing:.03em;margin-right:-.03em}
 .foot{display:grid;gap:14px;justify-items:center}.foot small{font-size:14px;color:#d9ccff}
 #fin{justify-content:space-between}#fin h2{font-size:clamp(25px,7vw,44px);min-height:1.2em}#finP{font-size:18px;min-height:1.6em}
-.back{pointer-events:auto;color:#d9ccff;font-size:15px;padding:10px 14px;margin:-8px 0 -12px;text-underline-offset:4px}.back:hover{color:#fff}.part{font-size:15px;font-weight:600;color:#d9ccff;margin-top:12px}
+.back{pointer-events:auto;color:#d9ccff;font-size:15px;padding:10px 14px;margin:-8px 0 -12px;text-underline-offset:4px}.back:hover{color:#fff}.part{font-size:15px;font-weight:600;color:#d9ccff;margin-top:12px}a.go{pointer-events:auto;display:inline-grid;place-items:center;min-height:52px;padding:0 30px;border-radius:10px;background:#fff;color:#1b0540;font-weight:600;font-size:17px;text-decoration:none}a.go:hover{background:#e2d4ff}
 #intro{justify-content:flex-end;gap:22px}
 #cap{font:400 clamp(17px,4.9vw,28px)/1.35 Michroma,sans-serif;max-width:21em;min-height:4.2em;display:grid;place-items:center;text-wrap:balance;text-shadow:0 0 14px #0b0220,0 0 4px #0b0220}
 .mid{justify-content:center;gap:20px;background:#0b0220c9}
@@ -75,7 +75,7 @@ button:hover{background:#e2d4ff}button:focus-visible{outline:3px solid #6ff2ff;o
 <section class="panel" id="intro" hidden><p id="cap" aria-live="polite"></p><button class="quiet" id="skip">Skip</button></section>
 <section class="panel mid" id="pause" hidden><h2>Paused</h2><div class="row"><button id="resume">Keep racing</button><button class="quiet" id="quit">Main menu</button></div></section>
 <section class="panel mid" id="end" hidden><h2 id="endH"></h2><p id="endP"></p><ol id="rows"></ol><div class="row"><button id="next">Next race</button><button id="again">Race again</button><button class="quiet" id="quit2">Main menu</button></div></section>
-<section class="panel" id="fin" hidden><h2 id="finH"></h2><div class="foot"><p id="finP"></p><div class="row" id="finB" hidden><button id="finM">Main menu</button><button class="quiet" id="finR">Race again</button></div><a class="back" id="finL" href="/spacedrive/" hidden>Back to Space Drive</a></div></section>
+<section class="panel" id="fin" hidden><h2 id="finH"></h2><div class="foot"><p id="finP"></p><div class="row" id="finB" hidden><button id="finM" hidden>Main menu</button><a class="go" href="/space-mastermind/">Play part 3</a><button class="quiet" id="finR">Race again</button></div><a class="back" id="finL" href="/spacedrive/" hidden>Back to Space Drive</a></div></section>
 <script>
 const $=id=>document.getElementById(id), cv=$('c'), g=cv.getContext('2d');
 const TAU=Math.PI*2, rnd=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), hyp=Math.hypot;
@@ -681,7 +681,7 @@ function ending(dt){
     g.globalAlpha=k*.4;g.lineWidth=5;g.beginPath();g.moveTo(-170,190);g.bezierCurveTo(-176,-250,176,-250,170,190);g.stroke();g.restore();g.globalAlpha=1;
     const fd=g.createLinearGradient(0,H*.68,0,H*.77);fd.addColorStop(0,'#02040800');fd.addColorStop(1,'#020408');g.fillStyle=fd;g.fillRect(-OX,H*.68,VW,H*.33);
     if(t>9.6&&!finale.c){finale.c=1;$('finP').textContent='Someone was watching the whole time.'}
-    if(t>12.4&&finale.c===1){finale.c=2;$('finH').textContent='To be continued.';$('finB').hidden=$('finL').hidden=false;$('finM').focus({preventScroll:true})}
+    if(t>12.4&&finale.c===1){finale.c=2;$('finH').textContent='To be continued.';$('finB').hidden=$('finL').hidden=false;document.querySelector('#fin .go').focus({preventScroll:true})}
   }
 }
 function voidynShip(x,y,w,rot,k){const l=w*.66,q=g.createLinearGradient(0,y+w*.2,0,y+w*.2+l);q.addColorStop(0,'#d9a8ffcc');q.addColorStop(1,'#8b45ec00');g.fillStyle=q;g.beginPath();g.moveTo(x-w*.13,y+w*.2);g.lineTo(x+w*.13,y+w*.2);g.lineTo(x+w*.25,y+w*.2+l);g.lineTo(x-w*.25,y+w*.2+l);g.fill();gl('violet',x,y,w*.85,.55);voidyn(g,x,y,w,rot,k)}
