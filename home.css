@@ -101,3 +101,36 @@
 @media (max-width: 350px) {
   .row-text h3 { font-size: 25px; }
 }
+
+/* Hidden game: an invisible link over the ringed planet that stars.js draws.
+   14% / 20% and the radius match PLANET.fx, PLANET.fy and r in stars.js. */
+.planet-door {
+  --r: max(24px, 3.6vmin);
+  position: absolute;
+  z-index: 2;
+  left: 14%;
+  top: 20%;
+  width: calc(var(--r) * 3.2);
+  height: calc(var(--r) * 3.2);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.planet-door::before {
+  content: '';
+  position: absolute;
+  inset: -45%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(190, 165, 255, 0.55), rgba(155, 127, 247, 0.2) 40%, transparent 68%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.planet-door:hover::before, .planet-door:focus-visible::before { opacity: 1; }
+.planet-door:focus-visible { outline: 2px solid #9b7ff7; outline-offset: 4px; }
+@media (hover: none) {
+  .planet-door::before { animation: planet-pulse 4.5s ease-in-out infinite; }
+  @keyframes planet-pulse { 0%, 100% { opacity: 0; } 50% { opacity: 0.6; } }
+}
+/* stars.js does not draw the planet when motion is reduced */
+@media (prefers-reduced-motion: reduce) { .planet-door { display: none; } }
