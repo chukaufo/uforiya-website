@@ -140,17 +140,23 @@ function drawVoidyn(c,drive,hurt){ // logo space, 850 x 850
   c.fillStyle=D;c.beginPath();c.ellipse(424,500,232,42,0,0,TAU);c.fill();
   // cable
   c.strokeStyle=Wt;c.lineWidth=9;c.beginPath();c.moveTo(322,352);c.bezierCurveTo(318,430,245,400,248,445);c.bezierCurveTo(252,485,290,476,308,474);c.stroke();
-  // arms
-  c.strokeStyle=P;c.lineWidth=40;
-  const hx=drive?0:12,hy=drive?0:26;
-  c.beginPath();c.moveTo(354,400);c.lineTo(324,452);c.lineTo(352+hx,484+hy);c.stroke();
-  c.beginPath();c.moveTo(494,400);c.lineTo(524,452);c.lineTo(496-hx,484+hy);c.stroke();
+  // neck, shoulders and body
+  const bd=c.createLinearGradient(0,385,0,550);bd.addColorStop(0,'#5a22ad');bd.addColorStop(.2,'#7a38d8');bd.addColorStop(1,'#5f27b8');
+  const body=new Path2D('M403 376H445L447 404C474 407 497 415 504 436C507 462 486 500 484 560H364C362 500 341 462 344 436C351 415 374 407 401 404Z');
+  c.strokeStyle=D;c.lineWidth=11;c.stroke(body);c.fillStyle=bd;c.fill(body);
+  // arms, outlined so they stand off the body
+  const hx=drive?0:-16,hy=drive?0:24;
+  for(const[w,k]of[[48,D],[37,P]])for(const m of[-1,1]){c.strokeStyle=k;c.lineWidth=w;c.beginPath();c.moveTo(424+m*64,430);if(drive){c.quadraticCurveTo(424+m*112,452,424+m*102,474);c.quadraticCurveTo(424+m*96,490,424+m*72,486)}else c.quadraticCurveTo(424+m*118,462,424+m*88,500);c.stroke()}
+  // round the shoulders back into the body
+  c.fillStyle=P;for(const m of[-1,1]){c.beginPath();c.arc(424+m*62,431,drive?18.5:20,0,TAU);c.fill()}
   if(drive){c.save();c.translate(427,474);c.rotate(-.2);drawDrive(c,128);c.restore()}
-  else{c.fillStyle='#6a2fc4';c.beginPath();c.roundRect(386,404,76,140,26);c.fill()}
+  else{ // flying: both hands on the wheel
+    c.strokeStyle=Wt;c.lineWidth=13;c.beginPath();c.moveTo(338,500);c.quadraticCurveTo(424,474,510,500);c.moveTo(424,490);c.lineTo(424,560);c.stroke();
+    c.fillStyle=Wt;c.beginPath();c.arc(424,491,17,0,TAU);c.fill();c.fillStyle=D;c.beginPath();c.arc(424,491,7,0,TAU);c.fill()}
   c.fillStyle=P;c.strokeStyle=D;c.lineWidth=6;
   for(const m of[-1,1])for(let i=0;i<3;i++){c.beginPath();c.roundRect(424+m*(66-hx)-20,452+hy+i*16,40,18,9);c.fill();c.stroke()}
   // head
-  c.fillStyle=P;c.beginPath();c.moveTo(345,290);c.bezierCurveTo(345,198,503,198,503,290);c.bezierCurveTo(503,346,452,392,424,392);c.bezierCurveTo(396,392,345,346,345,290);c.fill();
+  c.fillStyle=P;c.beginPath();c.moveTo(345,290);c.bezierCurveTo(345,198,503,198,503,290);c.bezierCurveTo(503,346,452,392,424,392);c.bezierCurveTo(396,392,345,346,345,290);c.closePath();c.strokeStyle=D;c.lineWidth=11;c.stroke();c.fill();
   for(const m of[-1,1]){
     c.save();c.translate(424+m*42,332);c.scale(m,1);
     if(hurt){c.strokeStyle=D;c.lineWidth=12;c.beginPath();c.moveTo(20,-18);c.lineTo(-14,0);c.lineTo(20,18);c.stroke()}
@@ -167,9 +173,9 @@ function drawVoidyn(c,drive,hurt){ // logo space, 850 x 850
   c.fillStyle=P;c.fill(new Path2D('M319 209C327 211 322 222 314 232C288 264 262 312 242 348C234 362 220 354 225 338C240 288 272 232 319 209Z'));
   c.fillStyle=Wt;for(const[x,y,r]of[[211,648,.35],[424,673,0],[637,648,-.35]]){c.beginPath();c.ellipse(x,y,24,15,r,0,TAU);c.fill()}
 }
-const vo=(d,h)=>sprite(640,640,c=>{c.scale(640/850,640/850);drawVoidyn(c,d,h)});
-const V={empty:vo(0,0),hurt:vo(0,1),drive:vo(1,0)};
-function voidyn(c,x,y,w,rot,k){c.save();c.translate(x,y);c.rotate(rot);c.drawImage(V[k],-w*.583,-w*.583*.99,w*1.166,w*1.166);c.restore()}
+const vo=(z,d,h)=>sprite(z,z,c=>{c.scale(z/850,z/850);drawVoidyn(c,d,h)});
+const V={empty:vo(400,0,0),hurt:vo(400,0,1),drive:vo(400,1,0)},VB={empty:vo(1400,0,0),hurt:vo(1400,0,1),drive:vo(1400,1,0)};
+function voidyn(c,x,y,w,rot,k){c.save();c.translate(x,y);c.rotate(rot);c.drawImage((w>150?VB:V)[k],-w*.583,-w*.583*.99,w*1.166,w*1.166);c.restore()}
 
 const ROCK=[...Array(7)].map((_,i)=>sprite(160,160,c=>{
   const n=9+i%3,pts=[...Array(n)].map((_,k)=>{const a=k/n*TAU,r=rnd(54,72);return[80+Math.cos(a)*r,80+Math.sin(a)*r]});
